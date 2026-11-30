@@ -1,0 +1,317 @@
+{
+  "source_url": "https://archive.ics.uci.edu/static/public/501/beijing%2Bmulti%2Bsite%2Bair%2Bquality%2Bdata.zip",
+  "dataset_doi": "10.24432/C5RK5G",
+  "archive_sha256": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
+  "scope": "Original nested 12-station CSV archive; outer data.csv/test.csv excluded",
+  "rows": 420768,
+  "station_count": 12,
+  "duplicate_station_hours": 0,
+  "missing": {
+    "PM2.5": {
+      "count": 8739,
+      "fraction": 0.020769164955509924
+    },
+    "PM10": {
+      "count": 6449,
+      "fraction": 0.015326735873450452
+    },
+    "SO2": {
+      "count": 9021,
+      "fraction": 0.021439368012776638
+    },
+    "NO2": {
+      "count": 12116,
+      "fraction": 0.028794965396608106
+    },
+    "CO": {
+      "count": 20701,
+      "fraction": 0.049198132937866
+    },
+    "O3": {
+      "count": 13277,
+      "fraction": 0.03155420564301468
+    },
+    "TEMP": {
+      "count": 398,
+      "fraction": 0.0009458894212487642
+    },
+    "PRES": {
+      "count": 393,
+      "fraction": 0.0009340063883185034
+    },
+    "DEWP": {
+      "count": 403,
+      "fraction": 0.000957772454179025
+    },
+    "RAIN": {
+      "count": 390,
+      "fraction": 0.0009268765685603468
+    },
+    "wd": {
+      "count": 1822,
+      "fraction": 0.004330177199787056
+    },
+    "WSPM": {
+      "count": 318,
+      "fraction": 0.0007557608943645905
+    }
+  },
+  "stations": [
+    {
+      "station": "Aotizhongxin",
+      "rows": 35064,
+      "first_timestamp": "2013-03-01T00:00:00",
+      "last_timestamp": "2017-02-28T23:00:00",
+      "duplicate_station_hours": 0,
+      "missing": {
+        "PM2.5": 925,
+        "PM10": 718,
+        "SO2": 935,
+        "NO2": 1023,
+        "CO": 1776,
+        "O3": 1719,
+        "TEMP": 20,
+        "PRES": 20,
+        "DEWP": 20,
+        "RAIN": 20,
+        "wd": 81,
+        "WSPM": 14
+      }
+    },
+    {
+      "station": "Changping",
+      "rows": 35064,
+      "first_timestamp": "2013-03-01T00:00:00",
+      "last_timestamp": "2017-02-28T23:00:00",
+      "duplicate_station_hours": 0,
+      "missing": {
+        "PM2.5": 774,
+        "PM10": 582,
+        "SO2": 628,
+        "NO2": 667,
+        "CO": 1521,
+        "O3": 604,
+        "TEMP": 53,
+        "PRES": 50,
+        "DEWP": 53,
+        "RAIN": 51,
+        "wd": 140,
+        "WSPM": 43
+      }
+    },
+    {
+      "station": "Dingling",
+      "rows": 35064,
+      "first_timestamp": "2013-03-01T00:00:00",
+      "last_timestamp": "2017-02-28T23:00:00",
+      "duplicate_station_hours": 0,
+      "missing": {
+        "PM2.5": 779,
+        "PM10": 656,
+        "SO2": 730,
+        "NO2": 1234,
+        "CO": 2012,
+        "O3": 1214,
+        "TEMP": 53,
+        "PRES": 50,
+        "DEWP": 53,
+        "RAIN": 51,
+        "wd": 140,
+        "WSPM": 43
+      }
+    },
+    {
+      "station": "Dongsi",
+      "rows": 35064,
+      "first_timestamp": "2013-03-01T00:00:00",
+      "last_timestamp": "2017-02-28T23:00:00",
+      "duplicate_station_hours": 0,
+      "missing": {
+        "PM2.5": 750,
+        "PM10": 553,
+        "SO2": 663,
+        "NO2": 1601,
+        "CO": 3197,
+        "O3": 664,
+        "TEMP": 20,
+        "PRES": 20,
+        "DEWP": 20,
+        "RAIN": 20,
+        "wd": 78,
+        "WSPM": 14
+      }
+    },
+    {
+      "station": "Guanyuan",
+      "rows": 35064,
+      "first_timestamp": "2013-03-01T00:00:00",
+      "last_timestamp": "2017-02-28T23:00:00",
+      "duplicate_station_hours": 0,
+      "missing": {
+        "PM2.5": 616,
+        "PM10": 429,
+        "SO2": 474,
+        "NO2": 659,
+        "CO": 1753,
+        "O3": 1173,
+        "TEMP": 20,
+        "PRES": 20,
+        "DEWP": 20,
+        "RAIN": 20,
+        "wd": 81,
+        "WSPM": 14
+      }
+    },
+    {
+      "station": "Gucheng",
+      "rows": 35064,
+      "first_timestamp": "2013-03-01T00:00:00",
+      "last_timestamp": "2017-02-28T23:00:00",
+      "duplicate_station_hours": 0,
+      "missing": {
+        "PM2.5": 646,
+        "PM10": 381,
+        "SO2": 507,
+        "NO2": 668,
+        "CO": 1401,
+        "O3": 729,
+        "TEMP": 51,
+        "PRES": 50,
+        "DEWP": 51,
+        "RAIN": 43,
+        "wd": 159,
+        "WSPM": 42
+      }
+    },
+    {
+      "station": "Huairou",
+      "rows": 35064,
+      "first_timestamp": "2013-03-01T00:00:00",
+      "last_timestamp": "2017-02-28T23:00:00",
+      "duplicate_station_hours": 0,
+      "missing": {
+        "PM2.5": 953,
+        "PM10": 777,
+        "SO2": 980,
+        "NO2": 1639,
+        "CO": 1422,
+        "O3": 1151,
+        "TEMP": 51,
+        "PRES": 53,
+        "DEWP": 53,
+        "RAIN": 55,
+        "wd": 302,
+        "WSPM": 49
+      }
+    },
+    {
+      "station": "Nongzhanguan",
+      "rows": 35064,
+      "first_timestamp": "2013-03-01T00:00:00",
+      "last_timestamp": "2017-02-28T23:00:00",
+      "duplicate_station_hours": 0,
+      "missing": {
+        "PM2.5": 628,
+        "PM10": 440,
+        "SO2": 446,
+        "NO2": 692,
+        "CO": 1206,
+        "O3": 506,
+        "TEMP": 20,
+        "PRES": 20,
+        "DEWP": 20,
+        "RAIN": 20,
+        "wd": 78,
+        "WSPM": 14
+      }
+    },
+    {
+      "station": "Shunyi",
+      "rows": 35064,
+      "first_timestamp": "2013-03-01T00:00:00",
+      "last_timestamp": "2017-02-28T23:00:00",
+      "duplicate_station_hours": 0,
+      "missing": {
+        "PM2.5": 913,
+        "PM10": 548,
+        "SO2": 1296,
+        "NO2": 1365,
+        "CO": 2178,
+        "O3": 1489,
+        "TEMP": 51,
+        "PRES": 51,
+        "DEWP": 54,
+        "RAIN": 51,
+        "wd": 483,
+        "WSPM": 44
+      }
+    },
+    {
+      "station": "Tiantan",
+      "rows": 35064,
+      "first_timestamp": "2013-03-01T00:00:00",
+      "last_timestamp": "2017-02-28T23:00:00",
+      "duplicate_station_hours": 0,
+      "missing": {
+        "PM2.5": 677,
+        "PM10": 597,
+        "SO2": 1118,
+        "NO2": 744,
+        "CO": 1126,
+        "O3": 843,
+        "TEMP": 20,
+        "PRES": 20,
+        "DEWP": 20,
+        "RAIN": 20,
+        "wd": 78,
+        "WSPM": 14
+      }
+    },
+    {
+      "station": "Wanliu",
+      "rows": 35064,
+      "first_timestamp": "2013-03-01T00:00:00",
+      "last_timestamp": "2017-02-28T23:00:00",
+      "duplicate_station_hours": 0,
+      "missing": {
+        "PM2.5": 382,
+        "PM10": 284,
+        "SO2": 575,
+        "NO2": 1070,
+        "CO": 1812,
+        "O3": 2107,
+        "TEMP": 20,
+        "PRES": 20,
+        "DEWP": 20,
+        "RAIN": 20,
+        "wd": 123,
+        "WSPM": 14
+      }
+    },
+    {
+      "station": "Wanshouxigong",
+      "rows": 35064,
+      "first_timestamp": "2013-03-01T00:00:00",
+      "last_timestamp": "2017-02-28T23:00:00",
+      "duplicate_station_hours": 0,
+      "missing": {
+        "PM2.5": 696,
+        "PM10": 484,
+        "SO2": 669,
+        "NO2": 754,
+        "CO": 1297,
+        "O3": 1078,
+        "TEMP": 19,
+        "PRES": 19,
+        "DEWP": 19,
+        "RAIN": 19,
+        "wd": 79,
+        "WSPM": 13
+      }
+    }
+  ],
+  "limitations": [
+    "This audit does not establish sensor accuracy or causal relationships",
+    "Timestamp strings retain source clock values; timezone not certified by audit"
+  ]
+}
