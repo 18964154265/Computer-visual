@@ -2,7 +2,7 @@
 
 《数据可视化与智能交互》课程期末项目，后续研究、代码和论文材料统一在本仓库维护。
 
-公开仓库：<https://github.com/18964154265/computer-visualization>
+公开仓库：<https://github.com/18964154265/Computer-visual>
 
 ## 当前进度
 

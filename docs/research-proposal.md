@@ -2,7 +2,7 @@
 
 版本：v0.1 · 2026-11-30
 课程：《数据可视化与智能交互》
-项目：[computer-visualization](https://github.com/18964154265/computer-visualization)
+项目：[Computer-visual](https://github.com/18964154265/Computer-visual)
 
 > 本文是选题与实施方案初稿，不是已经完成实验的期末论文。课件梳理、公开资料检索和原始数据结构核验已经完成；系统功能、用户实验及效果结论仍待实现与验证。文中的方案比较属于本项目的可行性判断，不代表对所有既有系统的调查结论。
 
@@ -277,7 +277,7 @@ flowchart TD
 预期仓库结构如下，其中本次只提交文档、核验脚本及其报告；其余目录随实现产生：
 
 ```text
-computer-visualization/
+Computer-visual/
 ├── README.md
 ├── AGENTS.md
 ├── docs/
