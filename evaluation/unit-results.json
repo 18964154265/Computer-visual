@@ -1,0 +1,31 @@
+{
+  "validation_id": "LOCAL-20261205-01",
+  "date": "2026-12-05",
+  "tests": 21,
+  "passed": 21,
+  "skipped": 0,
+  "elapsed_seconds": 2.68,
+  "checks": [
+    "test_available_day_weighting_differs_from_hourly (test_analytics.FixtureTests)",
+    "test_common_dates_and_missing (test_analytics.FixtureTests)",
+    "test_empty_result (test_analytics.FixtureTests)",
+    "test_records_keep_missing_and_provenance (test_analytics.FixtureTests)",
+    "test_stable_snapshot_replay (test_analytics.FixtureTests)",
+    "test_threshold_sensitivity (test_analytics.FixtureTests)",
+    "test_validation_rejects_unsafe_and_outside_input (test_analytics.FixtureTests)",
+    "test_duplicate_import_fails_atomically (test_analytics.ImportTests)",
+    "test_import_quality_provenance_and_reuse (test_analytics.ImportTests)",
+    "test_archive_totals_match_import (test_analytics.RealDataTests)",
+    "test_full_four_year_range (test_analytics.RealDataTests)",
+    "test_real_csv_independent_comparison (test_analytics.RealDataTests)",
+    "test_linear_quantiles (test_analytics.StatisticsTests)",
+    "test_quality_zero_missing_invalid (test_analytics.StatisticsTests)",
+    "test_tied_spearman (test_analytics.StatisticsTests)",
+    "test_evidence_export_replay_and_records (test_http.HTTPTests)",
+    "test_invalid_and_cross_origin (test_http.HTTPTests)",
+    "test_local_model_adapter_with_mock (test_http.HTTPTests)",
+    "test_query_returns_independent_snapshot (test_http.HTTPTests)",
+    "test_rule_english_weather_and_low_rank (test_http.HTTPTests)",
+    "test_static_and_metadata (test_http.HTTPTests)"
+  ]
+}

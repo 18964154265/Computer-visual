@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="北京多站点历史空气质量的可复现交互分析" />
+    <title>Air Lens · 城市空气质量探索</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/assets/echarts.min.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"
+        >AIR<span>LENS</span><small>城市环境数据实验室</small></a
+      >
+      <div class="header-meta">
+        北京 · 12 个监测站<span>历史观测 / 2013—2017</span>
+      </div>
+    </header>
+    <div class="layout">
+      <aside>
+        <div class="eyebrow">探索范围</div>
+        <h2>从一个问题开始</h2>
+        <form id="filters">
+          <label for="metric">污染物</label
+          ><select id="metric">
+            <option>PM2.5</option>
+            <option>PM10</option>
+            <option>SO2</option>
+            <option>NO2</option>
+            <option>CO</option>
+            <option>O3</option>
+          </select>
+          <div class="date-row">
+            <div>
+              <label for="start">开始日期</label
+              ><input
+                id="start"
+                type="date"
+                value="2016-01-01"
+                min="2013-03-01"
+                max="2017-02-28"
+                required
+              />
+            </div>
+            <div>
+              <label for="end">结束日期（含）</label
+              ><input
+                id="end"
+                type="date"
+                value="2016-01-31"
+                min="2013-03-01"
+                max="2017-02-28"
+                required
+              />
+            </div>
+          </div>
+          <div class="station-heading">
+            <label>监测站点</label
+            ><button type="button" id="all-stations" class="text-button">
+              全选 / 清空
+            </button>
+          </div>
+          <div
+            id="stations"
+            class="stations"
+            role="group"
+            aria-label="监测站点"
+          ></div>
+          <label for="threshold">日均最低有效小时</label
+          ><select id="threshold">
+            <option value="16">16 小时</option>
+            <option value="18" selected>18 小时（默认）</option>
+            <option value="20">20 小时</option>
+            <option value="24">24 小时</option>
+          </select>
+          <label for="alignment">站点日期对齐</label
+          ><select id="alignment">
+            <option value="intersection">共同有效日期 · 公平对照</option>
+            <option value="available">各站可用日期 · 独立统计</option>
+          </select>
+          <button type="submit" class="primary" id="apply">更新分析</button
+          ><button type="button" id="reset" class="secondary">重置筛选</button>
+        </form>
+        <div class="source-note">
+          <b>真实观测，可追溯</b>
+          <p>
+            来源：UCI / 北京多站点空气质量<br />缺失值不插补，保留高值观测。
+          </p>
+          <a
+            href="https://archive.ics.uci.edu/dataset/501/beijingmultisiteairqualitydata"
+            target="_blank"
+            rel="noreferrer"
+            >数据来源与 CC BY 4.0 许可</a
+          >
+        </div>
+      </aside>
+      <main>
+        <div class="eyebrow">多维可视分析 / LOCAL RESEARCH PROTOTYPE</div>
+        <div class="title-row">
+          <div>
+            <h1>城市空气质量探索</h1>
+            <p class="subtitle">观察变化，比较站点，让每个结论有据可查。</p>
+          </div>
+          <span class="mode" id="mode">正在连接数据</span>
+        </div>
+        <div id="status" role="status" aria-live="polite">
+          正在加载真实数据…
+        </div>
+        <div id="scope" class="scope"></div>
+        <section class="kpis" aria-label="当前分析摘要">
+          <div>
+            <span>所选站点日均值的等权平均</span><strong id="mean">—</strong
+            ><small id="unit">μg/m³</small>
+          </div>
+          <div>
+            <span>有效小时 / 原始小时</span><strong id="hours">—</strong
+            ><small id="coverage">未插补</small>
+          </div>
+          <div>
+            <span>纳入的站点日均值</span><strong id="station-days">—</strong
+            ><small id="days">共同有效日期</small>
+          </div>
+          <div>
+            <span>缺失或无效观测</span><strong id="missing">—</strong
+            ><small id="excluded">原始小时范围内</small>
+          </div>
+        </section>
+        <nav class="tabs" aria-label="分析视图">
+          <button class="active" data-tab="overview" aria-selected="true">
+            概览与站点对比</button
+          ><button data-tab="association" aria-selected="false">气象关联</button
+          ><button data-tab="evidence" aria-selected="false">记录与证据</button>
+        </nav>
+        <section id="overview" class="tab-panel">
+          <article>
+            <div class="section-title">
+              <div>
+                <h2>时间趋势</h2>
+                <p>所选站点逐日平均 · 框选日期联动，点击一个日期查看小时记录</p>
+              </div>
+              <button class="text-button" id="full-range">查看完整四年</button>
+            </div>
+            <div
+              id="trend"
+              class="chart"
+              role="img"
+              aria-label="日均浓度时间趋势"
+            ></div>
+          </article>
+          <article>
+            <div class="section-title">
+              <div>
+                <h2>站点 × 日期</h2>
+                <p>
+                  同一污染物使用全数据固定色阶 · × 表示未达到有效小时门槛 ·
+                  点击单元格下钻
+                </p>
+              </div>
+            </div>
+            <div
+              id="heatmap"
+              class="chart heatmap"
+              role="img"
+              aria-label="站点日期热力图"
+            ></div>
+          </article>
+          <article>
+            <div class="section-title">
+              <div>
+                <h2>分布与站点比较</h2>
+                <p>
+                  箱线图采用纳入的站点日均值，须线范围为 1.5 × IQR；离群点保留
+                </p>
+              </div>
+            </div>
+            <div
+              id="box"
+              class="chart"
+              role="img"
+              aria-label="各站日均值分布箱线图"
+            ></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>站点</th>
+                    <th>日均值的平均</th>
+                    <th>有效日期数</th>
+                    <th>中位数</th>
+                    <th>Q1 / Q3</th>
+                  </tr>
+                </thead>
+                <tbody id="comparison"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section id="association" class="tab-panel" hidden>
+          <article>
+            <div class="section-title">
+              <div>
+                <h2>污染物与气象变量</h2>
+                <p>每个点是一条站点日均值 · 点击点查看对应站点与日期的记录</p>
+              </div>
+              <label
+                >横轴<select id="weather">
+                  <option value="WSPM">风速 WSPM</option>
+                  <option value="TEMP">温度 TEMP</option>
+                  <option value="PRES">气压 PRES</option>
+                  <option value="DEWP">露点 DEWP</option>
+                  <option value="RAIN">降水 RAIN</option>
+                </select></label
+              >
+            </div>
+            <p id="correlation-note" class="scope"></p>
+            <div
+              id="scatter"
+              class="chart tall"
+              role="img"
+              aria-label="气象变量与浓度散点图"
+            ></div>
+          </article>
+          <article>
+            <h2>Spearman 相关矩阵</h2>
+            <p>
+              站点日均值，逐对检查有效小时数 · 悬停查看配对样本量 ·
+              点击更换散点横轴
+            </p>
+            <div
+              id="correlation"
+              class="chart"
+              role="img"
+              aria-label="Spearman相关矩阵"
+            ></div>
+            <p class="footnote">
+              相关系数描述所选样本中的关联；时序自相关和季节因素仍需进一步分析。
+            </p>
+          </article>
+        </section>
+        <section id="evidence" class="tab-panel" hidden>
+          <article>
+            <div class="section-title">
+              <div>
+                <h2 id="evidence-title">当前分析的证据快照</h2>
+                <p id="evidence-scope"></p>
+              </div>
+              <div class="actions">
+                <button id="replay" class="secondary">重新计算核验</button
+                ><button id="json" class="secondary">下载证据 JSON</button
+                ><a id="csv" class="secondary">下载日均 CSV</a>
+              </div>
+            </div>
+            <div id="evidence-info" class="evidence-info"></div>
+            <p id="replay-result" role="status"></p>
+          </article>
+          <article>
+            <div class="section-title">
+              <div>
+                <h2>原始小时记录</h2>
+                <p id="record-scope">
+                  记录包含缺失值及未达到日均门槛的观测，可用来源文件与行号回查。
+                </p>
+              </div>
+              <button id="current-records" class="text-button">
+                查看当前分析记录
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>时间</th>
+                    <th>站点</th>
+                    <th>污染物观测</th>
+                    <th>风速 m/s</th>
+                    <th>源文件</th>
+                    <th>CSV 行号</th>
+                  </tr>
+                </thead>
+                <tbody id="records"></tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <button id="prev" class="secondary">上一页</button
+              ><span id="page-info"></span
+              ><button id="next" class="secondary">下一页</button>
+            </div>
+          </article>
+        </section>
+        <section class="question-panel">
+          <div>
+            <div class="eyebrow">让数据回答问题</div>
+            <h2>带着问题继续探索</h2>
+            <p>
+              问题生成查询计划，程序计算结果。问答范围单独显示，点击“应用到图表”后再同步。
+            </p>
+          </div>
+          <div class="examples">
+            <button>比较2016年1月奥体中心和昌平的PM2.5日均值</button
+            ><button>当前范围PM2.5与风速的相关性</button
+            ><button>2016年1月所有站点PM2.5均值排名</button>
+          </div>
+          <form id="question-form">
+            <label for="question">你的问题</label>
+            <div class="question-row">
+              <input
+                id="question"
+                maxlength="1000"
+                placeholder="例如：比较2016年1月奥体中心和昌平的PM2.5日均值"
+                required
+              /><button id="ask" class="primary">查询</button>
+            </div>
+          </form>
+          <p id="answer" role="status">
+            输入问题后，答案会附带有效样本数与证据入口。
+          </p>
+          <div id="answer-actions" class="actions" hidden>
+            <button id="apply-answer" class="secondary">应用到图表</button
+            ><button id="answer-evidence" class="secondary">
+              查看问答证据
+            </button>
+          </div>
+        </section>
+        <footer>
+          历史观测分析 · 数据：Chen, S. (2017), UCI · 图表：Apache ECharts 6.0.0
+          ·
+          <a href="https://github.com/18964154265/Computer-visual"
+            >项目源码与研究方案</a
+          >
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
