@@ -13,11 +13,11 @@
 - 独立的问答范围、显式应用到图表、证据 JSON、日均 CSV、同版本重新计算。
 - 可选本地 Ollama 查询计划适配器；默认规则模式，界面显示实际解析方式。
 
-2026-12-07 已补齐写作前实验：32 项 Python 测试、32 个原规则回归案例、24 个扩展诊断案例、36 组 CSV 独立聚合核对、150 个 SciPy 相关系数核对及 11 项 DOM/渲染检查通过。[写作前核查与实验结果](docs/pre-paper-audit.md)；[12 月 5 日初版验证记录](docs/local-test-report.md)。已用 Egolite 完成 16 项真实浏览器检查并保存截图，见 [浏览器报告](docs/browser-validation.md)。窄屏与实际模型推理仍待补；真人使用实验本轮不开展。
+2026-12-07 已补齐写作前实验：32 个原规则回归案例、24 个扩展诊断案例、36 组 CSV 独立聚合核对、150 个 SciPy 相关系数核对及 11 项 DOM/渲染检查通过。[写作前核查与实验结果](docs/pre-paper-audit.md)；[12 月 5 日初版验证记录](docs/local-test-report.md)。已用 Egolite 完成 16 项真实浏览器检查并保存截图，见 [浏览器报告](docs/browser-validation.md)。真实模型评测已完成：24/24 有效任务计划与数值正确，边界处理 7/8，保留缺日期误执行案例，见 [模型评测](docs/model-evaluation.md)。窄屏待补；真人使用实验本轮不开展。
 
 ## 论文初稿与模型配置
 
-[正式结构论文初稿](paper/manuscript.md)已写入已完成的方法、实验和真实截图；大模型结果和未验收的窄屏部分保持空白，封面个人信息与完整 AI 交流记录待补。当前为 Markdown 写作稿，最终 Word/PDF 排版在实验补齐后进行。
+[正式结构论文初稿](paper/manuscript.md)已写入方法、数据实验、真实模型评测、失败讨论和浏览器截图；未验收的窄屏部分保持空白，封面个人信息与完整 AI 交流记录待补。当前为 Markdown 写作稿，最终 Word/PDF 排版待完成。
 
 根目录 `.env` 已创建并被 Git 忽略；公开模板为 `.env.example`。填写：
 
@@ -35,7 +35,9 @@ python3 -m src.server
 python3 -m evaluation.model_evaluation --api
 ```
 
-真实 API 评测原始记录默认保存在本地被忽略的 `data/evidence/`。本轮没有调用真实 API；适配器通过模拟响应测试。离线 UI 验收可用 `python3 -m src.server --no-env` 跳过加载配置文件。
+真实 API 评测原始记录默认保存在本地被忽略的 `data/evidence/`。本轮已实际调用服务报告为 `gpt-6.2-sol` 的模型，正式评测 29 次调用（另 3 项由前置规则拦截），此前还有 1 次连通性调用。公开去敏结果见 [model-evaluation.json](evaluation/paper-results/model-evaluation.json)，独立参考和重跑复核无需再次调用 API。离线 UI 验收可用 `python3 -m src.server --no-env` 跳过加载配置文件。
+
+本轮新增错误阶段与凭证隔离检查后，34 项 Python 测试全部通过且无跳过，记录见 [unit-results.json](evaluation/unit-results.json)。验证编号：`LLM-REAL-20261207-01`。
 
 ## 本地启动
 
@@ -102,11 +104,11 @@ Python 测试在独立临时目录保存证据，HTTP 测试自动使用空闲�
 OLLAMA_MODEL=你的本地模型名 python3 -m src.server
 ```
 
-适配器只访问本机 `127.0.0.1:11434/api/chat`，发送问题、字段说明和当前查询条件，要求返回 JSON；所有计划再经过同一白名单校验。模型不生成可执行代码或 SQL，数字答案由程序计算。实际模型效果未纳入本次测试，适配器测试使用模拟响应。
+Ollama 模式访问本机 `127.0.0.1:11434/api/chat`；配置完整 `.env` 时优先使用兼容 API。两种模式均发送问题、字段说明和当前查询条件，要求返回 JSON；所有计划再经过同一白名单校验。模型不生成可执行代码或 SQL，数字答案由程序计算。真实 API 效果与适配器模拟测试分开记录，见 [评测报告](docs/model-evaluation.md)。
 
 ## 论文前补充实验（2026-12-07）
 
-数据字典、逐月缺失、最长缺测段、门槛/日期对齐敏感性、高低七日窗口、分月/季节关联及本机耗时均已运行并保存。见 [写作前核查](docs/pre-paper-audit.md)、[数据字典](docs/data-dictionary.md) 和 [5 组论文分析图](paper/figures/README.md)。科学图是离线分析产物，系统浏览器截图仍需补充。
+数据字典、逐月缺失、最长缺测段、门槛/日期对齐敏感性、高低七日窗口、分月/季节关联及本机耗时均已运行并保存。见 [写作前核查](docs/pre-paper-audit.md)、[数据字典](docs/data-dictionary.md) 和 [5 组论文分析图](paper/figures/README.md)。科学图为离线分析产物，真实浏览器截图另见 [验收报告](docs/browser-validation.md)。
 
 ```bash
 # 可选科学分析环境，主服务不需要这些 Python 依赖
@@ -138,4 +140,4 @@ python3 -m evaluation.query_stress
 
 Chen, S. (2017). *Beijing Multi-Site Air Quality*. UCI Machine Learning Repository. [DOI: 10.24432/C5RK5G](https://doi.org/10.24432/C5RK5G)，CC BY 4.0。发布衍生数据时保留署名、来源及修改说明。代码与文档尚未指定独立开源许可证。
 
-正式论文及 PDF 尚待编写，课程材料注明提交截止为 2026-12-09 23:59（北京时间）。课件原件、个人学号、密钥及参与者个人信息不放入公开仓库。
+正式结构论文 Markdown 初稿已完成，PDF 排版待完成；课程材料注明提交截止为 2026-12-09 23:59（北京时间）。课件原件、个人学号、密钥及参与者个人信息不放入公开仓库。

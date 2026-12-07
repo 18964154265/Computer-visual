@@ -6,6 +6,7 @@ Raw prompt/response records stay in ignored data/evidence/ by default.
 import argparse
 from datetime import datetime
 import json
+import hashlib
 import os
 from pathlib import Path
 import time
@@ -62,13 +63,21 @@ def main():
             os.environ.pop(key,None)
         os.environ['OLLAMA_MODEL']=args.model
     report={'mode':'real API model' if args.api else 'real local Ollama','model':next(m for m in state['models'] if m['name']==args.model),
+            'started_at':datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(),
+            'suite':str(args.suite),'suite_sha256':hashlib.sha256(args.suite.read_bytes()).hexdigest(),
+            'parser_sha256':hashlib.sha256(Path('src/query.py').read_bytes()).hexdigest(),
+            'runner_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            'context':context,'engine_sha256':engine.version,
             'dataset_sha256':engine.meta['archive_sha256'],'cases':[]}
     for case in json.loads(args.suite.read_text()):
-        trace={};start=time.perf_counter();row={'question':case['question']}
+        trace={};start=time.perf_counter();row={'id':len(report['cases'])+1,'question':case['question'],
+                                               'expected_error':bool(case.get('expected_error'))}
+        expected=case.get('expected')
+        if expected is not None:
+            row['expected_plan']=engine.validate({**context,**{k:v for k,v in expected.items() if v is not None}})
         try:
             plan,mode=parse_question(case['question'],context,engine,trace=trace)
-            expected=case.get('expected')
-            row['plan_correct']=expected is not None and all(plan[k]==v for k,v in expected.items() if v is not None)
+            row['plan_correct']=expected is not None and plan==row['expected_plan']
             result=engine.analyze(plan)
             row.update(plan=plan,evidence_id=result['evidence_id'],summary=result['summary'])
         except InputError as error:
@@ -76,8 +85,14 @@ def main():
                        boundary_review='manual_review_required' if case.get('expected_error') else 'not_applicable')
         row.update(elapsed_ms=round((time.perf_counter()-start)*1000,2),trace=trace)
         report['cases'].append(row)
+        report['updated_at']=datetime.now(ZoneInfo('Asia/Shanghai')).isoformat()
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+        print(f"{row['id']}: {trace.get('outcome')} plan_correct={row['plan_correct']} elapsed_ms={row['elapsed_ms']}",flush=True)
+        if trace.get('outcome')=='transport_error':
+            report['aborted']='transport_error; no automatic retry or fabricated score'
+            args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+            break
     print(f'Real model run saved to {args.output}; review plans and failure reasons before citing.')
 
 

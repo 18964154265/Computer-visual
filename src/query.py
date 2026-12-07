@@ -5,6 +5,8 @@ import hashlib
 from pathlib import Path
 import os
 import re
+import time
+import urllib.error
 import urllib.request
 
 from .analytics import InputError
@@ -113,8 +115,12 @@ def open_local(request, timeout):
 
 
 def parse_question(text, context, engine, trace=None):
-    guard(text)
     trace = trace if trace is not None else {}
+    try:
+        guard(text)
+    except InputError:
+        trace['outcome'] = 'guard_rejected'
+        raise
     trace.update(question=text, parser_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     from .config import api_config
     config = api_config()
@@ -140,24 +146,39 @@ def parse_question(text, context, engine, trace=None):
     request = urllib.request.Request(endpoint, method='POST', headers=headers, data=json.dumps(payload).encode())
     # Store prompt/response for optional evaluation, never request headers or keys.
     trace.update(model=model, transport='chat-completions' if config else 'ollama', request=payload)
+    started = time.perf_counter()
+    trace['outcome'] = 'transport_error'
     try:
         opener = urllib.request.urlopen if config and not endpoint.startswith(('http://127.0.0.1:', 'http://localhost:')) else open_local
         with opener(request, timeout=60) as response:
             data = json.loads(response.read(1000000))
+            trace.update(response_model=data.get('model'), usage=data.get('usage'),
+                         finish_reason=data.get('choices', [{}])[0].get('finish_reason'))
             content = data['choices'][0]['message']['content'] if config else data['message']['content']
+        trace['response_ms'] = round((time.perf_counter() - started) * 1000, 2)
         trace['raw_model_content'] = content
+        trace['outcome'] = 'invalid_json'
         answer = json.loads(content)
         if 'clarification' in answer:
+            trace['outcome'] = 'model_clarification'
             raise InputError(str(answer['clarification'])[:300])
+        trace['outcome'] = 'invalid_plan'
         if not isinstance(answer.get('plan'), dict) or set(context) - set(answer['plan']):
             raise InputError('模型返回的计划不完整，请补全范围、站点、指标及统计口径。')
         plan = engine.validate(answer['plan'])
         trace['validated_plan'] = plan
+        trace['outcome'] = 'valid_plan'
         return plan, ('API 模型：' if config else '本地 Ollama：') + model
     except InputError:
         raise
-    except Exception:
+    except Exception as error:
+        # Only safe error classes/status codes are recorded; URLs and headers may contain secrets.
+        trace['error_type'] = type(error).__name__
+        if isinstance(error, urllib.error.HTTPError):
+            trace['http_status'] = error.code
         raise InputError('模型服务未返回有效查询计划，请检查本机配置、服务状态及协议。服务凭证不会返回给浏览器。')
+    finally:
+        trace.setdefault('response_ms', round((time.perf_counter() - started) * 1000, 2))
 
 
 def explanation(result):

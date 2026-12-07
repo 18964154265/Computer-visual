@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+import urllib.error
 from unittest.mock import patch
 from src.config import load_env, api_config, parser_mode
 from src.analytics import Engine, InputError
@@ -37,4 +38,37 @@ class ConfigTests(unittest.TestCase):
             actual,mode=parse_question('当前范围PM2.5均值',plan,engine,trace)
         self.assertEqual(actual,plan);self.assertIn('API 模型',mode)
         self.assertEqual(call.call_args[0][0].get_header('Authorization'),'Bearer private-test-value')
+        self.assertNotIn('private-test-value',json.dumps(trace))
+
+    @unittest.skipUnless(DB.exists(),'Prepare dataset first')
+    def test_model_failures_keep_stage_without_credentials(self):
+        engine=Engine();context=engine.validate({})
+        settings={'LLM_API_BASE_URL':'https://example.test/v1','LLM_API_KEY':'private-test-value','LLM_MODEL':'test-model'}
+        for content,outcome in [('not JSON','invalid_json'),
+                                (json.dumps({'clarification':'Choose a date'}),'model_clarification'),
+                                (json.dumps({'plan':{'metric':'PM2.5'}}),'invalid_plan')]:
+            with self.subTest(outcome=outcome):
+                trace={}
+                response=io.BytesIO(json.dumps({'model':'response-model','choices':[{'message':{'content':content},'finish_reason':'stop'}]}).encode())
+                with patch.dict(os.environ,settings,clear=True),patch('src.query.urllib.request.urlopen',return_value=response):
+                    with self.assertRaises(InputError):parse_question('当前范围PM2.5均值',context,engine,trace)
+                self.assertEqual(trace['outcome'],outcome)
+                self.assertEqual(trace['response_model'],'response-model')
+                self.assertGreaterEqual(trace['response_ms'],0)
+                self.assertNotIn('private-test-value',json.dumps(trace))
+
+    @unittest.skipUnless(DB.exists(),'Prepare dataset first')
+    def test_guard_does_not_invoke_model_and_http_errors_are_redacted(self):
+        engine=Engine();context=engine.validate({});trace={}
+        with patch('src.query.urllib.request.urlopen') as call:
+            with self.assertRaises(InputError):parse_question('预测明天PM2.5',context,engine,trace)
+            call.assert_not_called()
+        self.assertEqual(trace['outcome'],'guard_rejected')
+        settings={'LLM_API_BASE_URL':'https://example.test/v1','LLM_API_KEY':'private-test-value','LLM_MODEL':'test-model'}
+        error=urllib.error.HTTPError('https://example.test/private-test-value',401,'private-test-value',{},None)
+        trace={}
+        with patch.dict(os.environ,settings,clear=True),patch('src.query.urllib.request.urlopen',side_effect=error):
+            with self.assertRaises(InputError):parse_question('当前范围PM2.5均值',context,engine,trace)
+        self.assertEqual(trace['outcome'],'transport_error')
+        self.assertEqual(trace['http_status'],401)
         self.assertNotIn('private-test-value',json.dumps(trace))
