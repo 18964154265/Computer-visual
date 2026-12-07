@@ -1,0 +1,14 @@
+.env
+.env.*
+.git
+.venv
+node_modules
+tmp
+output
+paper
+evaluation
+data/raw
+data/processed
+data/evidence
+__pycache__
+**/__pycache__

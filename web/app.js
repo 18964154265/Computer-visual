@@ -440,7 +440,8 @@ function showEvidence(r, title) {
   const s = r.summary;
   $("evidence-info").innerHTML =
     `<b>证据编号</b> ${r.evidence_id}<br><b>数据 SHA-256</b> ${r.dataset_sha256}<br><b>计算版本 SHA-256</b> ${r.engine_sha256}<br><b>统计口径</b> ${safe(r.semantics.weighting)}；${safe(r.semantics.missing)}。<br><b>有效样本</b> ${s.valid_hours} 小时；纳入 ${s.included_hours} 小时 / ${s.station_days} 个站点日。<br><b>小时加权均值（不同口径）</b> ${fmt(s.hourly_weighted_mean)} ${r.unit}<br><b>来源</b> ${safe(r.source)} · ${safe(r.semantics.timezone)}`;
-  $("csv").href = "/api/export?id=" + r.evidence_id;
+  $("csv").href = "/api/export?id=" + r.evidence_id +
+    (r.result_sha256 ? "&plan=" + encodeURIComponent(JSON.stringify(r.plan)) : "");
   $("replay-result").textContent = "";
 }
 async function openRecords(p) {
@@ -530,7 +531,15 @@ $("replay").onclick = async () => {
   const id = evidenceResult.evidence_id;
   $("replay").disabled = true;
   try {
-    const r = await api("/api/replay", { id });
+    const r = await api("/api/replay", {
+      id,
+      ...(evidenceResult.result_sha256 ? {
+        plan:evidenceResult.plan,
+        result_sha256:evidenceResult.result_sha256,
+        dataset_sha256:evidenceResult.dataset_sha256,
+        engine_sha256:evidenceResult.engine_sha256,
+      } : {}),
+    });
     $("replay-result").textContent = r.consistent
       ? "重跑一致：相同数据、算法版本和查询条件得到完全一致的结果。"
       : "重跑结果不一致，请检查版本与数据。";

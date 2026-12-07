@@ -1,0 +1,77 @@
+{
+  "validation_id": "DEPLOY-PREP-20261207-01",
+  "checked_at": "2026-12-07T20:04:47.216869+08:00",
+  "status": "local preparation passed; platform deployment pending Vercel sign-in",
+  "python_tests": {
+    "total": 47,
+    "passed": 47,
+    "skipped": 0,
+    "elapsed_seconds": 4.075
+  },
+  "frontend": {
+    "mode": "JSDOM + real ECharts + live stateless API handler",
+    "passed": 17,
+    "errors": []
+  },
+  "isolated_production_build": {
+    "manifest": {
+      "source": "https://doi.org/10.24432/C5RK5G",
+      "license": "CC BY 4.0",
+      "rows": 420768,
+      "stations": 12,
+      "archive_sha256": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
+      "engine_sha256": "2c93ee1c339007d1f28bb03d5ce90238eb2f592e04cda69e67bd729979811a24",
+      "mode": "public deterministic rules; no LLM credentials"
+    },
+    "public_files": [
+      "app.js",
+      "assets/ECHARTS-LICENSE.txt",
+      "assets/echarts.min.js",
+      "data-manifest.json",
+      "index.html",
+      "style.css"
+    ],
+    "database_bytes": 104562688
+  },
+  "full_range_payloads": [
+    {
+      "metric": "PM2.5",
+      "response_bytes": 3154547,
+      "station_days": 17267
+    },
+    {
+      "metric": "PM10",
+      "response_bytes": 3157442,
+      "station_days": 17352
+    },
+    {
+      "metric": "SO2",
+      "response_bytes": 3131127,
+      "station_days": 17245
+    },
+    {
+      "metric": "NO2",
+      "response_bytes": 3147496,
+      "station_days": 17140
+    },
+    {
+      "metric": "CO",
+      "response_bytes": 3127011,
+      "station_days": 16757
+    },
+    {
+      "metric": "O3",
+      "response_bytes": 3136137,
+      "station_days": 17100
+    }
+  ],
+  "source_sha256": {
+    "api/index.py": "3819c411479a7c66d39910d60a1c6f74d23e53e7fa729bee8d20c18ede4bb615",
+    "src/server.py": "d6da379fa0a049ca81d67226b8db5b5deeb7920e704aa543e2da11554de02d7b",
+    "src/cloud.py": "7e2351a61815d670823216ad6c63fbe90d99293a1516dd338f90872d21edc0aa",
+    "scripts/build_vercel.py": "b5ec8cd62bdf75241103fc55b9613748043ccd37f474da4560688fd8dc34878f",
+    "vercel.json": "1a0b82454f5475e38cb96709ab7c5d48ca464eb0620a6919dce44fbfdeb1a2e5",
+    "web/app.js": "02d59ec5cfdb6766f3db9993153b93118e4cb44e8e544a9275c0e2c625d6ecde"
+  },
+  "published_llm_credentials": false
+}

@@ -10,4 +10,6 @@ data/raw/
 data/processed/
 node_modules/
 dist/
+public/
+.vercel/
 data/evidence/

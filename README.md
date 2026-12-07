@@ -40,9 +40,11 @@ python3 -m evaluation.model_evaluation --api
 
 真实 API 评测原始记录默认保存在本地被忽略的 `data/evidence/`。服务报告模型名称为 `gpt-6.2-sol`；初测正式调用 29 次，此前有 1 次连通性调用；日期修复同集复测调用 27 次，另有 2 次浏览器 API 请求，其中 1 次成功、1 次服务失败。初测见 [model-evaluation.json](evaluation/paper-results/model-evaluation.json)，修复复测见 [model-evaluation-date-fix.json](evaluation/paper-results/model-evaluation-date-fix.json)。独立参考和重跑复核无需再次调用 API。离线 UI 验收可用 `python3 -m src.server --no-env` 跳过加载配置文件。
 
-日期澄清修复后 41 项 Python 测试全部通过且无跳过，记录见 [unit-results.json](evaluation/unit-results.json)。当前验证编号：`DATE-SCOPE-20261207-01`；原模型初测编号为 `LLM-REAL-20261207-01`。
+日期澄清修复时 41 项 Python 测试全部通过且无跳过，记录见 [unit-results.json](evaluation/unit-results.json)，验证编号 `DATE-SCOPE-20261207-01`；原模型初测编号为 `LLM-REAL-20261207-01`。部署适配新增 6 项测试后共 47 项通过，无状态模式的 17 项前端检查与隔离生产构建也通过，见[部署准备验证](evaluation/deployment-results.json)。
 
 ## 本地启动
+
+Vercel 部署适配已加入，配置与公开规则模式说明见[部署文档](docs/deployment.md)。当前发布状态以该文档为准；本机 `.env` 不上传，真实模型实验与公开演示分别记录。
 
 本次环境：macOS、Python 3.9.6、Node.js 26.7.0、npm 12.0.2。Python 服务和数据处理均使用标准库。前端图表依赖 Apache ECharts 6.0.0；开发测试依赖 JSDOM 31.0.1，版本锁定在 `package-lock.json`。JSDOM 需要 Node 22.22.2+、24.15+ 或 26+ 中符合其 engines 声明的版本。
 
@@ -137,7 +139,7 @@ python3 -m evaluation.query_stress
 - `evaluation/`：固定查询案例与实际运行结果。
 - [研究方案](docs/research-proposal.md)、[课件索引](docs/course-materials.md)、[数据核验](docs/data-audit.json)、[本地测试报告](docs/local-test-report.md)。
 
-`data/raw/`、`data/processed/`、`data/evidence/` 默认不提交。证据编号由数据指纹、统计代码指纹与规范化计划生成；同版本可重算核验。数据或统计代码变化时，旧快照会提示版本不匹配。服务仅供本地使用。
+`data/raw/`、`data/processed/`、`data/evidence/` 默认不提交。证据编号由数据指纹、统计代码指纹与规范化计划生成；同版本可重算核验。数据或统计代码变化时，旧快照会提示版本不匹配。本机服务绑定回环地址；Vercel 入口另以公开只读规则模式运行，并使用计划与结果指纹支持无状态重跑，发布状态见[部署文档](docs/deployment.md)。
 
 ## 数据与论文
 
