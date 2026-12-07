@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-07",
+  "browser": "Ego lite (ego-browser guide 2.2.1), Chromium 158.0.0.0",
+  "viewport": {
+    "width": 960,
+    "height": 775
+  },
+  "mode": "real browser, actual native DOM/canvas pointer and keyboard input",
+  "parser_mode": "rules; no API requests",
+  "passed": 16,
+  "checks": [
+    {
+      "name": "initial_render",
+      "passed": true,
+      "observation": "12 stations, PM2.5 January 2016; five canvas charts; mean 66.84"
+    },
+    {
+      "name": "station_metric_filter",
+      "passed": true,
+      "observation": "Changping + O3; 1 comparison row; mean 29.40"
+    },
+    {
+      "name": "question_scope_isolation",
+      "passed": true,
+      "observation": "PM2.5 question returned 2 stations, 61.23; chart stayed one-station O3"
+    },
+    {
+      "name": "answer_evidence",
+      "passed": true,
+      "observation": "Separate answer scope and source/version fingerprint displayed"
+    },
+    {
+      "name": "replay",
+      "passed": true,
+      "observation": "Browser button returned exact replay consistency"
+    },
+    {
+      "name": "record_pagination",
+      "passed": true,
+      "observation": "Next page reached page 2 of 30; 1488 original station-hours"
+    },
+    {
+      "name": "apply_answer",
+      "passed": true,
+      "observation": "Explicit button changed chart scope to 2-station PM2.5"
+    },
+    {
+      "name": "weather_axis",
+      "passed": true,
+      "observation": "Native select switched to TEMP; n=62, rho displayed 0.4509"
+    },
+    {
+      "name": "reset",
+      "passed": true,
+      "observation": "Reset restored all 12 stations and January scope"
+    },
+    {
+      "name": "pointer_brush",
+      "passed": true,
+      "observation": "Real mouse enabled lineX and dragged; scope became January 4–10"
+    },
+    {
+      "name": "pointer_heatmap",
+      "passed": true,
+      "observation": "Real mouse clicked Changping January 5 cell; scope became one station/one day"
+    },
+    {
+      "name": "keyboard_enter",
+      "passed": true,
+      "observation": "Focused reset button and pressed Enter; default scope restored"
+    },
+    {
+      "name": "keyboard_tab",
+      "passed": true,
+      "observation": "Tab after reset moved focus to data-source anchor"
+    },
+    {
+      "name": "csv_download",
+      "passed": true,
+      "observation": "Browser-triggered CSV download saved; verified 372 daily rows and evidence IDs"
+    },
+    {
+      "name": "json_download",
+      "passed": true,
+      "observation": "Browser-triggered JSON download saved and parsed; same evidence ID"
+    },
+    {
+      "name": "unsupported_question",
+      "passed": true,
+      "observation": "Keyboard-submitted prediction question returned history-range explanation; stale answer actions hidden"
+    }
+  ],
+  "captured_runtime_errors": [],
+  "runtime_error_scope": "window error/unhandledrejection during acceptance interactions; not a complete historical console log",
+  "root_horizontal_overflow": false,
+  "not_tested": [
+    "narrow/mobile viewport (viewport override did not take effect)",
+    "touch device",
+    "other browser engines",
+    "real LLM inference"
+  ],
+  "screenshots": {
+    "brush-linked.png": "83c4c828ea7d465edd13ae76388435caefce336a03287fc3c26ad81e2cf9995e",
+    "desktop-overview.png": "84691ef862946bf870b6615bfa7b45f6f7cf0d984dbad2064dae62bcdfff03a8",
+    "evidence-replay.png": "6c2f6c34ff8bd2b1451e808e5237420f4803d96e97dfaedb71cd671c8bd846a6",
+    "overview-full.png": "07308c3719ed60a7c19eaa094e5c084b026c6ab3e262fefb3aff7bc96867aeb5",
+    "weather-association.png": "75fafd8cdcb0d8fd4c34ee28344ec65c9928edd0a7883c0fa861ff9579df07e0"
+  }
+}

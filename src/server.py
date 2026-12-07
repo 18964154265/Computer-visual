@@ -12,6 +12,7 @@ from urllib.parse import parse_qs, urlparse
 from .analytics import Engine, InputError
 from .data import DB, ROOT, FIELDS, POLLUTANTS, STATIONS, prepare
 from .query import explanation, parse_question
+from .config import load_env, parser_mode
 
 
 def handler_for(engine):
@@ -50,7 +51,7 @@ def handler_for(engine):
                 if path == '/api/meta':
                     self.send(200, dict(engine.meta, fields=FIELDS, pollutants=POLLUTANTS,
                                         station_labels=STATIONS, engine_sha256=engine.version,
-                                        parser_mode='Ollama' if os.getenv('OLLAMA_MODEL') else '规则解析（未启用大模型）'))
+                                        parser_mode=parser_mode()))
                 elif path.startswith('/api/evidence/'):
                     self.send(200, engine.evidence(path.rsplit('/', 1)[1]))
                 elif path == '/api/export':
@@ -114,7 +115,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8765)
     parser.add_argument('--database', type=Path, default=DB)
+    parser.add_argument('--no-env', action='store_true', help='Do not load .env (offline QA)')
     args = parser.parse_args()
+    if not args.no_env:
+        load_env()
     if not args.database.exists():
         print('Preparing SQLite database from the local archive...', flush=True)
         prepare(database=args.database)

@@ -116,7 +116,9 @@ def parse_question(text, context, engine, trace=None):
     guard(text)
     trace = trace if trace is not None else {}
     trace.update(question=text, parser_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
-    model = os.getenv('OLLAMA_MODEL', '').strip()
+    from .config import api_config
+    config = api_config()
+    model = config['LLM_MODEL'] if config else os.getenv('OLLAMA_MODEL', '').strip()
     if not model:
         return engine.validate(parse_rule(text, context)), '规则解析（未启用大模型）'
     # The local service receives only the question, field dictionary and current plan.
@@ -126,14 +128,23 @@ def parse_question(text, context, engine, trace=None):
               'operation: mean/compare/rank/rank_low/correlation; date_alignment: intersection/available。'
               f'污染物 {POLLUTANTS}; 关联字段 {list(FIELDS)}; 站点 {STATIONS}。'
               f'当前计划 {json.dumps(context, ensure_ascii=False)}')
-    request = urllib.request.Request('http://127.0.0.1:11434/api/chat', method='POST',
-        headers={'Content-Type': 'application/json'}, data=json.dumps({'model': model, 'stream': False,
-        'format': 'json', 'options': {'temperature': 0}, 'messages': [{'role': 'system', 'content': prompt},
-        {'role': 'user', 'content': text}]}).encode())
-    trace.update(model=model, endpoint='http://127.0.0.1:11434/api/chat', request=json.loads(request.data))
+    endpoint = config['endpoint'] if config else 'http://127.0.0.1:11434/api/chat'
+    messages = [{'role': 'system', 'content': prompt}, {'role': 'user', 'content': text}]
+    payload = {'model': model, 'stream': False, 'messages': messages}
+    headers = {'Content-Type': 'application/json'}
+    if config:
+        payload.update(temperature=0, max_tokens=2048)
+        headers['Authorization'] = 'Bearer ' + config['LLM_API_KEY']
+    else:
+        payload.update(format='json', options={'temperature': 0})
+    request = urllib.request.Request(endpoint, method='POST', headers=headers, data=json.dumps(payload).encode())
+    # Store prompt/response for optional evaluation, never request headers or keys.
+    trace.update(model=model, transport='chat-completions' if config else 'ollama', request=payload)
     try:
-        with open_local(request, timeout=60) as response:
-            content = json.loads(response.read(1000000))['message']['content']
+        opener = urllib.request.urlopen if config and not endpoint.startswith(('http://127.0.0.1:', 'http://localhost:')) else open_local
+        with opener(request, timeout=60) as response:
+            data = json.loads(response.read(1000000))
+            content = data['choices'][0]['message']['content'] if config else data['message']['content']
         trace['raw_model_content'] = content
         answer = json.loads(content)
         if 'clarification' in answer:
@@ -142,11 +153,11 @@ def parse_question(text, context, engine, trace=None):
             raise InputError('模型返回的计划不完整，请补全范围、站点、指标及统计口径。')
         plan = engine.validate(answer['plan'])
         trace['validated_plan'] = plan
-        return plan, '本地 Ollama：' + model
+        return plan, ('API 模型：' if config else '本地 Ollama：') + model
     except InputError:
         raise
     except Exception:
-        raise InputError('本地模型未返回有效查询计划。请检查 Ollama，或清除 OLLAMA_MODEL 使用规则模式。')
+        raise InputError('模型服务未返回有效查询计划，请检查本机配置、服务状态及协议。服务凭证不会返回给浏览器。')
 
 
 def explanation(result):

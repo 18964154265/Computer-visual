@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 
 from src.analytics import Engine, InputError
 from src.query import parse_question
+from src.config import load_env, api_config
 
 
 def readiness():
@@ -31,18 +32,36 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true')
     parser.add_argument('--model')
+    parser.add_argument('--api', action='store_true', help='Use Chat Completions configuration from .env')
     parser.add_argument('--suite',type=Path,default=Path('evaluation/cases.json'))
     parser.add_argument('--output',type=Path,default=Path('data/evidence/model-evaluation.json'))
     args=parser.parse_args()
-    state=readiness();state['checked_at']=datetime.now(ZoneInfo('Asia/Shanghai')).isoformat()
+    load_env()
+    if args.api:
+        try:
+            config=api_config()
+        except InputError as e:
+            parser.error(str(e))
+        if not config:
+            parser.error('Fill LLM_API_BASE_URL, LLM_API_KEY and LLM_MODEL in .env first.')
+        state={'status':'configured_unverified','models':[{'name':config['LLM_MODEL']}]}
+    else:
+        state=readiness()
+    state['checked_at']=datetime.now(ZoneInfo('Asia/Shanghai')).isoformat()
     if args.check:
         path=Path('evaluation/paper-results/model-readiness.json')
         path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n')
         print(json.dumps(state,ensure_ascii=False));return
+    if args.api:
+        args.model=config['LLM_MODEL']
     if not args.model or args.model not in [m['name'] for m in state['models']]:
         parser.error('An existing local Ollama model is required; use --check first. No model inference was run.')
-    engine=Engine();context=engine.validate({});os.environ['OLLAMA_MODEL']=args.model
-    report={'mode':'real local Ollama','model':next(m for m in state['models'] if m['name']==args.model),
+    engine=Engine();context=engine.validate({})
+    if not args.api:
+        for key in ['LLM_API_BASE_URL','LLM_API_KEY','LLM_MODEL']:
+            os.environ.pop(key,None)
+        os.environ['OLLAMA_MODEL']=args.model
+    report={'mode':'real API model' if args.api else 'real local Ollama','model':next(m for m in state['models'] if m['name']==args.model),
             'dataset_sha256':engine.meta['archive_sha256'],'cases':[]}
     for case in json.loads(args.suite.read_text()):
         trace={};start=time.perf_counter();row={'question':case['question']}

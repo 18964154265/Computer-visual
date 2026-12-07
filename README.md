@@ -13,7 +13,29 @@
 - 独立的问答范围、显式应用到图表、证据 JSON、日均 CSV、同版本重新计算。
 - 可选本地 Ollama 查询计划适配器；默认规则模式，界面显示实际解析方式。
 
-2026-12-07 已补齐写作前实验：29 项 Python 测试、32 个原规则回归案例、24 个扩展诊断案例、36 组 CSV 独立聚合核对、150 个 SciPy 相关系数核对及 11 项 DOM/渲染检查通过。[写作前核查与实验结果](docs/pre-paper-audit.md)；[12 月 5 日初版验证记录](docs/local-test-report.md)。真实浏览器视觉验收、实际模型推理及真人使用实验仍待完成。
+2026-12-07 已补齐写作前实验：32 项 Python 测试、32 个原规则回归案例、24 个扩展诊断案例、36 组 CSV 独立聚合核对、150 个 SciPy 相关系数核对及 11 项 DOM/渲染检查通过。[写作前核查与实验结果](docs/pre-paper-audit.md)；[12 月 5 日初版验证记录](docs/local-test-report.md)。已用 Egolite 完成 16 项真实浏览器检查并保存截图，见 [浏览器报告](docs/browser-validation.md)。窄屏与实际模型推理仍待补；真人使用实验本轮不开展。
+
+## 论文初稿与模型配置
+
+[正式结构论文初稿](paper/manuscript.md)已写入已完成的方法、实验和真实截图；大模型结果和未验收的窄屏部分保持空白，封面个人信息与完整 AI 交流记录待补。当前为 Markdown 写作稿，最终 Word/PDF 排版在实验补齐后进行。
+
+根目录 `.env` 已创建并被 Git 忽略；公开模板为 `.env.example`。填写：
+
+```dotenv
+LLM_API_BASE_URL=
+LLM_API_KEY=
+LLM_MODEL=
+```
+
+兼容 Chat Completions API 的基地址通常填写到 `/v1`；也支持完整 `/chat/completions` 端点。模型名称填写服务商的模型 ID。启动时自动加载 `.env`，已有进程环境变量优先；修改配置后重启服务。配置不完整时显示说明，不会把规则结果冒充模型结果。密钥仅由后端用于请求头，不返回浏览器或写入公开记录。
+
+```bash
+python3 -m src.server
+# 配置完成后，显式运行真实 API 评测：
+python3 -m evaluation.model_evaluation --api
+```
+
+真实 API 评测原始记录默认保存在本地被忽略的 `data/evidence/`。本轮没有调用真实 API；适配器通过模拟响应测试。离线 UI 验收可用 `python3 -m src.server --no-env` 跳过加载配置文件。
 
 ## 本地启动
 
@@ -97,7 +119,7 @@ python3 -m evaluation.query_stress
 
 扩展诊断曾在原版解析器上得到 14/24，修复单日/范围解析与未知条件省略后为 24/24；它是用于修复的回归集，不是独立盲测。Spearman 排名输入统一到小数点后 10 位以处理浮点并列值，原始日均值保持原精度。
 
-真实模型环境预检：`python3 -m evaluation.model_evaluation --check`。已有本地模型时使用 `--model 模型名称` 运行评测，原始提示与回答默认写入被 Git 忽略的 `data/evidence/`。模型网络错误、无效 JSON 及澄清原因需人工核对；未运行模型时不报告模型准确率。[真人使用实验协议](evaluation/user-study-protocol.md)仍为待执行草案。
+真实模型环境预检：`python3 -m evaluation.model_evaluation --check`。已有本地模型时使用 `--model 模型名称` 运行评测，原始提示与回答默认写入被 Git 忽略的 `data/evidence/`。模型网络错误、无效 JSON 及澄清原因需人工核对；未运行模型时不报告模型准确率。[真人使用实验协议](evaluation/user-study-protocol.md)作为未来工作草案保存，本轮按用户要求不开展。
 
 ## 文件组织
 
