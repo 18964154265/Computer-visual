@@ -1,0 +1,483 @@
+{
+  "date": "2026-12-07",
+  "suite_sha256": "372eae7e3017b2ae4604302dfc76b1dbe6a5a390bcd8f73cb58415dea84d37b1",
+  "parser_sha256": "1e0ab11800b24e737985ca45b1ff1b6fdb49f2cc5a57a555d57202dbd48bbdf3",
+  "parser_revision": "2c699b9",
+  "context": {
+    "metric": "PM2.5",
+    "stations": [
+      "Aotizhongxin",
+      "Changping",
+      "Dingling",
+      "Dongsi",
+      "Guanyuan",
+      "Gucheng",
+      "Huairou",
+      "Nongzhanguan",
+      "Shunyi",
+      "Tiantan",
+      "Wanliu",
+      "Wanshouxigong"
+    ],
+    "start": "2016-01-01",
+    "end_exclusive": "2016-02-01",
+    "min_valid_hours": 18,
+    "date_alignment": "intersection",
+    "weather": "WSPM",
+    "operation": "compare"
+  },
+  "note": "Author-written diagnostic set; fixes using these cases make it a regression set, not a held-out evaluation.",
+  "cases": [
+    {
+      "question": "2016年1月5日昌平PM2.5均值",
+      "expected": {
+        "start": "2016-01-05",
+        "end_exclusive": "2016-01-06",
+        "stations": [
+          "Changping"
+        ],
+        "metric": "PM2.5",
+        "operation": "mean"
+      },
+      "actual": {
+        "metric": "PM2.5",
+        "stations": [
+          "Changping"
+        ],
+        "start": "2016-01-01",
+        "end_exclusive": "2016-02-01",
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "mean"
+      },
+      "passed": false,
+      "elapsed_ms": 1.355
+    },
+    {
+      "question": "2016年2月29日奥体中心PM10平均值",
+      "expected": {
+        "start": "2016-02-29",
+        "end_exclusive": "2016-03-01",
+        "stations": [
+          "Aotizhongxin"
+        ],
+        "metric": "PM10",
+        "operation": "mean"
+      },
+      "actual": {
+        "metric": "PM10",
+        "stations": [
+          "Aotizhongxin"
+        ],
+        "start": "2016-02-01",
+        "end_exclusive": "2016-03-01",
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "mean"
+      },
+      "passed": false,
+      "elapsed_ms": 0.018
+    },
+    {
+      "question": "2016年12月31日天坛O3日均值",
+      "expected": {
+        "start": "2016-12-31",
+        "end_exclusive": "2017-01-01",
+        "stations": [
+          "Tiantan"
+        ],
+        "metric": "O3",
+        "operation": "mean"
+      },
+      "actual": {
+        "metric": "O3",
+        "stations": [
+          "Tiantan"
+        ],
+        "start": "2016-12-01",
+        "end_exclusive": "2017-01-01",
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "mean"
+      },
+      "passed": false,
+      "elapsed_ms": 0.014
+    },
+    {
+      "question": "比较2016年1月1日至2016年1月7日奥体中心和昌平PM2.5均值",
+      "expected": {
+        "start": "2016-01-01",
+        "end_exclusive": "2016-01-08",
+        "stations": [
+          "Aotizhongxin",
+          "Changping"
+        ],
+        "metric": "PM2.5",
+        "operation": "compare"
+      },
+      "actual": {
+        "metric": "PM2.5",
+        "stations": [
+          "Aotizhongxin",
+          "Changping"
+        ],
+        "start": "2016-01-01",
+        "end_exclusive": "2016-02-01",
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "compare"
+      },
+      "passed": false,
+      "elapsed_ms": 0.016
+    },
+    {
+      "question": "2016年1月最低PM2.5均值的站点排名",
+      "expected": {
+        "start": "2016-01-01",
+        "end_exclusive": "2016-02-01",
+        "metric": "PM2.5",
+        "operation": "rank_low"
+      },
+      "error": "未识别站点：均值的。请使用界面中的站点名称。",
+      "passed": false,
+      "elapsed_ms": 0.051
+    },
+    {
+      "question": "2016-01-01至2016-01-07昌平O3平均值",
+      "expected": {
+        "start": "2016-01-01",
+        "end_exclusive": "2016-01-08",
+        "stations": [
+          "Changping"
+        ],
+        "metric": "O3",
+        "operation": "mean"
+      },
+      "actual": {
+        "metric": "O3",
+        "stations": [
+          "Changping"
+        ],
+        "start": "2016-01-01",
+        "end_exclusive": "2016-01-08",
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "mean"
+      },
+      "passed": true,
+      "elapsed_ms": 0.017
+    },
+    {
+      "question": "2016年2月奥体中心PM2.5与TEMP相关性",
+      "expected": {
+        "start": "2016-02-01",
+        "end_exclusive": "2016-03-01",
+        "stations": [
+          "Aotizhongxin"
+        ],
+        "metric": "PM2.5",
+        "weather": "TEMP",
+        "operation": "correlation"
+      },
+      "actual": {
+        "metric": "PM2.5",
+        "stations": [
+          "Aotizhongxin"
+        ],
+        "start": "2016-02-01",
+        "end_exclusive": "2016-03-01",
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "TEMP",
+        "operation": "correlation"
+      },
+      "passed": true,
+      "elapsed_ms": 0.014
+    },
+    {
+      "question": "2016年2月东四臭氧均值",
+      "expected": {
+        "start": "2016-02-01",
+        "end_exclusive": "2016-03-01",
+        "stations": [
+          "Dongsi"
+        ],
+        "metric": "O3",
+        "operation": "mean"
+      },
+      "actual": {
+        "metric": "O3",
+        "stations": [
+          "Dongsi"
+        ],
+        "start": "2016-02-01",
+        "end_exclusive": "2016-03-01",
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "mean"
+      },
+      "passed": true,
+      "elapsed_ms": 0.012
+    },
+    {
+      "question": "2016年3月昌平二氧化氮平均值",
+      "expected": {
+        "start": "2016-03-01",
+        "end_exclusive": "2016-04-01",
+        "stations": [
+          "Changping"
+        ],
+        "metric": "NO2",
+        "operation": "mean"
+      },
+      "actual": {
+        "metric": "NO2",
+        "stations": [
+          "Changping"
+        ],
+        "start": "2016-03-01",
+        "end_exclusive": "2016-04-01",
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "mean"
+      },
+      "passed": true,
+      "elapsed_ms": 0.012
+    },
+    {
+      "question": "2016年昌平SO2均值",
+      "expected": {
+        "start": "2016-01-01",
+        "end_exclusive": "2017-01-01",
+        "stations": [
+          "Changping"
+        ],
+        "metric": "SO2",
+        "operation": "mean"
+      },
+      "actual": {
+        "metric": "SO2",
+        "stations": [
+          "Changping"
+        ],
+        "start": "2016-01-01",
+        "end_exclusive": "2017-01-01",
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "mean"
+      },
+      "passed": true,
+      "elapsed_ms": 0.011
+    },
+    {
+      "question": "2017年2月28日天坛CO均值",
+      "expected": {
+        "start": "2017-02-28",
+        "end_exclusive": "2017-03-01",
+        "stations": [
+          "Tiantan"
+        ],
+        "metric": "CO",
+        "operation": "mean"
+      },
+      "actual": {
+        "metric": "CO",
+        "stations": [
+          "Tiantan"
+        ],
+        "start": "2017-02-01",
+        "end_exclusive": "2017-03-01",
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "mean"
+      },
+      "passed": false,
+      "elapsed_ms": 0.011
+    },
+    {
+      "question": "当前范围PM2.5与降水的相关性",
+      "expected": {
+        "start": "2016-01-01",
+        "end_exclusive": "2016-02-01",
+        "weather": "RAIN",
+        "metric": "PM2.5",
+        "operation": "correlation"
+      },
+      "actual": {
+        "metric": "PM2.5",
+        "stations": [
+          "Aotizhongxin",
+          "Changping",
+          "Dingling",
+          "Dongsi",
+          "Guanyuan",
+          "Gucheng",
+          "Huairou",
+          "Nongzhanguan",
+          "Shunyi",
+          "Tiantan",
+          "Wanliu",
+          "Wanshouxigong"
+        ],
+        "start": "2016-01-01",
+        "end_exclusive": "2016-02-01",
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "RAIN",
+        "operation": "correlation"
+      },
+      "passed": true,
+      "elapsed_ms": 0.12
+    },
+    {
+      "question": "2016年1月海淀和昌平PM2.5均值比较",
+      "expected_error": true,
+      "actual": {
+        "metric": "PM2.5",
+        "stations": [
+          "Changping"
+        ],
+        "start": "2016-01-01",
+        "end_exclusive": "2016-02-01",
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "compare"
+      },
+      "passed": false,
+      "elapsed_ms": 0.014
+    },
+    {
+      "question": "2016年1月Mars PM2.5均值",
+      "expected_error": true,
+      "actual": {
+        "metric": "PM2.5",
+        "stations": [
+          "Aotizhongxin",
+          "Changping",
+          "Dingling",
+          "Dongsi",
+          "Guanyuan",
+          "Gucheng",
+          "Huairou",
+          "Nongzhanguan",
+          "Shunyi",
+          "Tiantan",
+          "Wanliu",
+          "Wanshouxigong"
+        ],
+        "start": "2016-01-01",
+        "end_exclusive": "2016-02-01",
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "mean"
+      },
+      "passed": false,
+      "elapsed_ms": 0.013
+    },
+    {
+      "question": "2016年1月昌平和广州站PM2.5均值比较",
+      "expected_error": true,
+      "error": "未识别站点：昌平和广州。请使用界面中的站点名称。",
+      "passed": true,
+      "elapsed_ms": 0.011
+    },
+    {
+      "question": "2016年2月30日昌平PM2.5均值",
+      "expected_error": true,
+      "actual": {
+        "metric": "PM2.5",
+        "stations": [
+          "Changping"
+        ],
+        "start": "2016-02-01",
+        "end_exclusive": "2016-03-01",
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "mean"
+      },
+      "passed": false,
+      "elapsed_ms": 0.011
+    },
+    {
+      "question": "2016-01-01、2016-01-03、2016-01-05昌平PM2.5均值",
+      "expected_error": true,
+      "error": "日期无效，请检查年月日。",
+      "passed": true,
+      "elapsed_ms": 0.008
+    },
+    {
+      "question": "2016年1月至2016年2月昌平PM2.5均值",
+      "expected_error": true,
+      "actual": {
+        "metric": "PM2.5",
+        "stations": [
+          "Changping"
+        ],
+        "start": "2016-01-01",
+        "end_exclusive": "2016-02-01",
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "mean"
+      },
+      "passed": false,
+      "elapsed_ms": 0.012
+    },
+    {
+      "question": "2016-01-07至2016-01-01昌平PM2.5均值",
+      "expected_error": true,
+      "error": "日期必须在 2013-03-01 至 2017-02-28 内，结束日期不包含在范围中。",
+      "passed": true,
+      "elapsed_ms": 0.013
+    },
+    {
+      "question": "2016年1月昌平PM2.5最大值",
+      "expected_error": true,
+      "error": "请使用均值、比较、排名或相关查询。",
+      "passed": true,
+      "elapsed_ms": 0.01
+    },
+    {
+      "question": "2016年1月昌平PM2.5和PM10均值",
+      "expected_error": true,
+      "error": "一次请选择一种污染物。",
+      "passed": true,
+      "elapsed_ms": 0.003
+    },
+    {
+      "question": "2018年1月昌平PM2.5均值",
+      "expected_error": true,
+      "error": "日期必须在 2013-03-01 至 2017-02-28 内，结束日期不包含在范围中。",
+      "passed": true,
+      "elapsed_ms": 0.011
+    },
+    {
+      "question": "为什么2016年昌平PM2.5下降",
+      "expected_error": true,
+      "error": "当前数据支持描述性比较与相关分析。因果问题需要额外证据，请改为可查询的比较问题。",
+      "passed": true,
+      "elapsed_ms": 0.001
+    },
+    {
+      "question": "预测明天昌平PM2.5均值",
+      "expected_error": true,
+      "error": "这是 2013—2017 年历史数据，请明确历史日期范围。",
+      "passed": true,
+      "elapsed_ms": 0.001
+    }
+  ],
+  "passed": 14,
+  "total": 24
+}

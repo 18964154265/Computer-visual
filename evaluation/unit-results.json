@@ -1,10 +1,11 @@
 {
-  "validation_id": "LOCAL-20261205-01",
-  "date": "2026-12-05",
-  "tests": 21,
-  "passed": 21,
+  "validation_id": "PREPAPER-20261207-01",
+  "date": "2026-12-07",
+  "tests": 29,
+  "passed": 29,
   "skipped": 0,
-  "elapsed_seconds": 2.68,
+  "elapsed_seconds": 2.743,
+  "engine_sha256": "2c93ee1c339007d1f28bb03d5ce90238eb2f592e04cda69e67bd729979811a24",
   "checks": [
     "test_available_day_weighting_differs_from_hourly (test_analytics.FixtureTests)",
     "test_common_dates_and_missing (test_analytics.FixtureTests)",
@@ -26,6 +27,14 @@
     "test_local_model_adapter_with_mock (test_http.HTTPTests)",
     "test_query_returns_independent_snapshot (test_http.HTTPTests)",
     "test_rule_english_weather_and_low_rank (test_http.HTTPTests)",
-    "test_static_and_metadata (test_http.HTTPTests)"
+    "test_static_and_metadata (test_http.HTTPTests)",
+    "test_experiment_and_figure_fingerprints (test_paper_artifacts.PaperArtifactTests)",
+    "test_independent_references_and_sensitivity (test_paper_artifacts.PaperArtifactTests)",
+    "test_missingness_totals_and_run_lengths (test_paper_artifacts.PaperArtifactTests)",
+    "test_objective_non_overlapping_event_selection (test_paper_artifacts.PaperArtifactTests)",
+    "test_incomplete_model_plan_rejected_and_trace_preserved (test_paper_preparation.ModelTraceTests)",
+    "test_explicit_stress_suite (test_paper_preparation.QueryStressTests)",
+    "test_multiple_weather_or_unsupported_condition_needs_clarification (test_paper_preparation.QueryStressTests)",
+    "test_daily_mean_float_noise_preserves_ties (test_paper_preparation.RankPrecisionTests)"
   ]
 }

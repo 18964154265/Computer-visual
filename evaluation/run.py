@@ -1,5 +1,7 @@
 """Run a bounded, transparent 32-case rule-query regression set."""
 import json
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 import time
 
@@ -25,7 +27,7 @@ def cases():
 def main():
     engine=Engine()
     context=engine.validate({})
-    report={'date':'2026-12-05','mode':'deterministic rules; not an LLM evaluation','dataset_sha256':engine.meta['archive_sha256'],'engine_sha256':engine.version,'cases':[]}
+    report={'date':datetime.now(ZoneInfo('Asia/Shanghai')).date().isoformat(),'mode':'deterministic rules; not an LLM evaluation','dataset_sha256':engine.meta['archive_sha256'],'engine_sha256':engine.version,'cases':[]}
     for case in cases():
         start=time.perf_counter()
         row={'question':case['question']}

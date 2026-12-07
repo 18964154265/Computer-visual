@@ -1,0 +1,18 @@
+{
+  "source_manifest_sha256": "ecb0edc04e6bed35d01fe7ecd2db2e3e74c3eb207aeac102d285be68719530fa",
+  "plot_script_sha256": "21fee0fe6fd23336187706de4f8334361025621d3071fb3dec01243fe5a24b62",
+  "matplotlib": "3.9.4",
+  "note": "Static scientific figures generated from experiment outputs, not application screenshots.",
+  "files": {
+    "backend-latency.png": "834fcaa0da4dc67fe9ff0b475f9967f56b6fbe739d76f65bd976efc51c76eb4f",
+    "backend-latency.svg": "c8153a6b7984a26f06e5ee887ec7310673805047380ed62bbcdef2dd8ecaf132",
+    "event-windows.png": "2e3e4d30342cedde26dad1ef1eaa25caddc5ffeffb72f1855848f3b11bdc58b0",
+    "event-windows.svg": "f28c048b39e01c2e8196d6ea44842d771d1345a2da3de425a04994ab7021e41b",
+    "missingness.png": "489a6deffcc41e9c9e274ebf65a3915fb40f2787a0d581ea9c20bc340066f14c",
+    "missingness.svg": "cfa00b892a46665168ff58b630dd6b2cc65d58263b301e184073f6fb0bcd7145",
+    "monthly-correlation.png": "3ed45bc82fd59eeeb3e369d21a15f86aea1ac01067c648731a104e39b1bc2f7e",
+    "monthly-correlation.svg": "09b4a0ed47bbec1a00b189486d188da29ada4835ef30aaf8f696249f468cbf23",
+    "sensitivity.png": "23a3601c271605f96f6847c90b8d78a97efc9a2f6b3d301582299ce0621bbcfc",
+    "sensitivity.svg": "60676475f053beaea457e2f413f2562ffe5c268c726d7250235b8923f419b24d"
+  }
+}

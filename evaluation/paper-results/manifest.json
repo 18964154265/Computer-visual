@@ -1,0 +1,33 @@
+{
+  "run_date": "2026-12-07",
+  "dataset_sha256": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
+  "engine_sha256": "2c93ee1c339007d1f28bb03d5ce90238eb2f592e04cda69e67bd729979811a24",
+  "experiment_sha256": "177366addcc7f869872a512498b521ec67f46fb372d5b2f31005fc8f929b25a6",
+  "git_revision_before_run": "2c699b93eff5e1df21957eb1fd44efadb119ee80",
+  "working_tree_dirty": true,
+  "python": "3.9.6",
+  "system": "Darwin",
+  "system_release": "25.5.0",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "backend_benchmark_repeats": 20,
+  "inference": "No causal claims, no human participants, no LLM run.",
+  "elapsed_seconds": 79.773,
+  "reference_station_days": 17532,
+  "artifacts": {
+    "monthly-missing.csv": "9cfe1303a7eb5f983aed13e7476349b53ab59572d8490e900d4bbf6f38d08a6d",
+    "longest-missing-runs.csv": "abff30e6947b7006b52b8320593f8d8d04f834d4942e337d654415da0c4cb1de",
+    "sensitivity.csv": "12f8905161291fcffceb202d890d7100acbfd270ed542e4bc1b5866e70747a34",
+    "reference-checks.json": "c4361998aa1ef7098e1601e8e6782ed14c089955208f42bccd687ba5a1ca98de",
+    "case-high.json": "3f57852d2c56bb62bbd4ffe8d112ae9a26280757836d9349284c4926c73e68c0",
+    "case-low.json": "b5638502d66074d69e5747fa818f9c03ed9b382e61e2e56e7db7b846ca8bbf3d",
+    "case-high-daily.csv": "53cda4fbb1004f5da6f89963b0d6807ac7f0198bd5cfb5d1bee329b972eebf80",
+    "case-low-daily.csv": "cef5c474e6bd4adc485c2cd27089ea162ff1da834f2b0317c7afbe54ebc30446",
+    "cases.json": "5f8e86c8f62e0d559915b9a0e051d9b89938c2b91973908b4e46cf5757fd5975",
+    "seasonal-correlation.json": "63e800fccc336fe701fad3152c8f9ba2adb74d7c971a73f2d94da8fa99526202",
+    "monthly-correlation.csv": "d697fb4d311b797354eecc9d3790355de8df2af1788018b5e1836d67e8d79a77",
+    "performance.json": "6031e0082eeb5805fbec2c9c953b55320b32fb41a90b4a284cf864663a0e6de7",
+    "candidate-windows.csv": "9b1a337c2320523f07d73262b2a368a59c0629fba7035e3e489ebeb1057d534c",
+    "pm25-daily-overview.csv": "7bc911f9fac84d42424f582df2d640f5e1ec3a768b52629ae3aaf57ed4136ea8"
+  }
+}

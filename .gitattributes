@@ -1,0 +1,5 @@
+# Keep code and JSON fingerprints stable across checkouts.
+* text=auto eol=lf
+# Preserve standard CSV CRLF and renderer SVG bytes used in manifests.
+evaluation/paper-results/*.csv -text -whitespace
+paper/figures/*.svg -text -whitespace

@@ -46,7 +46,10 @@ def ranks(values):
 def spearman(pairs):
     if len(pairs) < 3:
         return None
-    x, y = (ranks(list(v)) for v in zip(*pairs))
+    # Daily averages from SQLite and CSV can differ at machine precision.
+    # Quantize only rank inputs to 10 decimal places so true ties stay tied;
+    # retain original daily values in charts and evidence.
+    x, y = (ranks([round(value, 10) for value in v]) for v in zip(*pairs))
     mx, my = mean(x), mean(y)
     dx, dy = [v - mx for v in x], [v - my for v in y]
     denom = math.sqrt(sum(v*v for v in dx) * sum(v*v for v in dy))
@@ -162,7 +165,7 @@ class Engine:
             'plan': p, 'unit': FIELDS[p['metric']][1], 'dataset_sha256': self.meta['archive_sha256'],
             'engine_sha256': self.version, 'source': self.meta['source'],
             'semantics': {'weighting': '对所纳入的站点日均值等权平均', 'date_alignment': p['date_alignment'],
-                          'missing': '不插补；无效值不参与统计', 'correlation': '站点日均值的配对 Spearman 描述性相关',
+                          'missing': '不插补；无效值不参与统计', 'correlation': '站点日均值的配对 Spearman 描述性相关；排名输入统一至小数后10位处理浮点并列值',
                           'timezone': self.meta['timezone'], 'boxplot': '站点日均值；线性插值分位数，须线为 1.5×IQR 内的最远观测'},
             'summary': {'total_hours': total, 'valid_hours': hourly_n, 'missing_or_invalid_hours': total-hourly_n,
                         'included_hours': included_hours, 'excluded_valid_hours': hourly_n-included_hours,

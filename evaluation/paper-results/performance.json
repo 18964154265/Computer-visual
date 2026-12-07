@@ -1,0 +1,533 @@
+{
+  "measurement": "Single-process direct backend calculation + JSON UTF-8 serialization; one warmup excluded per scope; no browser/network/model time, no snapshot disk writes. OS caches warm, no result memoization.",
+  "results": [
+    {
+      "scope": "day",
+      "plan": {
+        "start": "2016-01-01",
+        "end_exclusive": "2016-01-02",
+        "metric": "PM2.5",
+        "stations": [
+          "Aotizhongxin",
+          "Changping",
+          "Dingling",
+          "Dongsi",
+          "Guanyuan",
+          "Gucheng",
+          "Huairou",
+          "Nongzhanguan",
+          "Shunyi",
+          "Tiantan",
+          "Wanliu",
+          "Wanshouxigong"
+        ],
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "compare"
+      },
+      "repetitions": 20,
+      "median_ms": 81.74235400000285,
+      "p95_ms": 83.45230625000077,
+      "response_bytes": 7128,
+      "samples": [
+        {
+          "compute_ms": 81.65174999999891,
+          "serialization_ms": 0.08200000000613272,
+          "total_ms": 81.73375000000505
+        },
+        {
+          "compute_ms": 82.59491700000154,
+          "serialization_ms": 0.0803749999960246,
+          "total_ms": 82.67529199999757
+        },
+        {
+          "compute_ms": 80.82866699999869,
+          "serialization_ms": 0.07566600000075141,
+          "total_ms": 80.90433299999944
+        },
+        {
+          "compute_ms": 81.32445900000107,
+          "serialization_ms": 0.07212500000264299,
+          "total_ms": 81.39658400000371
+        },
+        {
+          "compute_ms": 81.80645800000264,
+          "serialization_ms": 0.0822920000018712,
+          "total_ms": 81.8887500000045
+        },
+        {
+          "compute_ms": 81.8497500000035,
+          "serialization_ms": 0.0748340000029657,
+          "total_ms": 81.92458400000646
+        },
+        {
+          "compute_ms": 81.59983299999851,
+          "serialization_ms": 0.0749590000026501,
+          "total_ms": 81.67479200000116
+        },
+        {
+          "compute_ms": 82.78912500000501,
+          "serialization_ms": 0.07324999999980264,
+          "total_ms": 82.86237500000482
+        },
+        {
+          "compute_ms": 81.38762500000496,
+          "serialization_ms": 0.07229199999869707,
+          "total_ms": 81.45991700000366
+        },
+        {
+          "compute_ms": 92.51100000000179,
+          "serialization_ms": 0.08849999999682723,
+          "total_ms": 92.59949999999861
+        },
+        {
+          "compute_ms": 81.84150000000301,
+          "serialization_ms": 0.0773339999966538,
+          "total_ms": 81.91883399999966
+        },
+        {
+          "compute_ms": 81.39979199999914,
+          "serialization_ms": 0.07408300000122381,
+          "total_ms": 81.47387500000036
+        },
+        {
+          "compute_ms": 81.62191599999602,
+          "serialization_ms": 0.08508400000550864,
+          "total_ms": 81.70700000000153
+        },
+        {
+          "compute_ms": 82.89537499999966,
+          "serialization_ms": 0.07550000000122736,
+          "total_ms": 82.97087500000089
+        },
+        {
+          "compute_ms": 82.10275000000422,
+          "serialization_ms": 0.07545799999775227,
+          "total_ms": 82.17820800000197
+        },
+        {
+          "compute_ms": 81.57624999999769,
+          "serialization_ms": 0.08337500000266118,
+          "total_ms": 81.65962500000035
+        },
+        {
+          "compute_ms": 81.66962499999642,
+          "serialization_ms": 0.0813330000042356,
+          "total_ms": 81.75095800000065
+        },
+        {
+          "compute_ms": 81.7072500000009,
+          "serialization_ms": 0.07733300000012377,
+          "total_ms": 81.78458300000102
+        },
+        {
+          "compute_ms": 81.48970900000307,
+          "serialization_ms": 0.07629099999917344,
+          "total_ms": 81.56600000000225
+        },
+        {
+          "compute_ms": 81.42783299999934,
+          "serialization_ms": 0.07416700000106857,
+          "total_ms": 81.50200000000041
+        }
+      ]
+    },
+    {
+      "scope": "month",
+      "plan": {
+        "start": "2016-01-01",
+        "end_exclusive": "2016-02-01",
+        "metric": "PM2.5",
+        "stations": [
+          "Aotizhongxin",
+          "Changping",
+          "Dingling",
+          "Dongsi",
+          "Guanyuan",
+          "Gucheng",
+          "Huairou",
+          "Nongzhanguan",
+          "Shunyi",
+          "Tiantan",
+          "Wanliu",
+          "Wanshouxigong"
+        ],
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "compare"
+      },
+      "repetitions": 20,
+      "median_ms": 100.57906300000141,
+      "p95_ms": 100.95668155000155,
+      "response_bytes": 72586,
+      "samples": [
+        {
+          "compute_ms": 99.99350000000362,
+          "serialization_ms": 0.6009169999998676,
+          "total_ms": 100.59441700000349
+        },
+        {
+          "compute_ms": 100.17604099999744,
+          "serialization_ms": 0.5592920000054846,
+          "total_ms": 100.73533300000292
+        },
+        {
+          "compute_ms": 100.6350420000004,
+          "serialization_ms": 0.5617909999955373,
+          "total_ms": 101.19683299999593
+        },
+        {
+          "compute_ms": 99.80508299999968,
+          "serialization_ms": 0.5746670000021936,
+          "total_ms": 100.37975000000188
+        },
+        {
+          "compute_ms": 99.99095899999588,
+          "serialization_ms": 0.5727500000034524,
+          "total_ms": 100.56370899999933
+        },
+        {
+          "compute_ms": 100.12791599999815,
+          "serialization_ms": 0.5728340000032972,
+          "total_ms": 100.70075000000145
+        },
+        {
+          "compute_ms": 99.82541699999814,
+          "serialization_ms": 0.569957999999815,
+          "total_ms": 100.39537499999796
+        },
+        {
+          "compute_ms": 100.06758400000137,
+          "serialization_ms": 0.5717909999987114,
+          "total_ms": 100.63937500000009
+        },
+        {
+          "compute_ms": 99.63874999999689,
+          "serialization_ms": 0.5664580000015462,
+          "total_ms": 100.20520799999844
+        },
+        {
+          "compute_ms": 99.67008299999947,
+          "serialization_ms": 0.5653750000007562,
+          "total_ms": 100.23545800000022
+        },
+        {
+          "compute_ms": 100.2459999999985,
+          "serialization_ms": 0.568416000000127,
+          "total_ms": 100.81441599999863
+        },
+        {
+          "compute_ms": 100.13391700000085,
+          "serialization_ms": 0.5601249999998004,
+          "total_ms": 100.69404200000065
+        },
+        {
+          "compute_ms": 99.6211659999986,
+          "serialization_ms": 0.5715419999958726,
+          "total_ms": 100.19270799999447
+        },
+        {
+          "compute_ms": 99.82016699999718,
+          "serialization_ms": 0.5616250000031187,
+          "total_ms": 100.3817920000003
+        },
+        {
+          "compute_ms": 99.75287500000007,
+          "serialization_ms": 0.5591669999986948,
+          "total_ms": 100.31204199999877
+        },
+        {
+          "compute_ms": 100.04033300000259,
+          "serialization_ms": 0.5658339999996542,
+          "total_ms": 100.60616700000224
+        },
+        {
+          "compute_ms": 100.03962499999375,
+          "serialization_ms": 0.5660000000062837,
+          "total_ms": 100.60562500000003
+        },
+        {
+          "compute_ms": 99.64566700000432,
+          "serialization_ms": 0.556249999995373,
+          "total_ms": 100.2019169999997
+        },
+        {
+          "compute_ms": 99.66425000000356,
+          "serialization_ms": 0.5633749999987003,
+          "total_ms": 100.22762500000226
+        },
+        {
+          "compute_ms": 100.36887500000091,
+          "serialization_ms": 0.5751670000009312,
+          "total_ms": 100.94404200000184
+        }
+      ]
+    },
+    {
+      "scope": "year",
+      "plan": {
+        "start": "2016-01-01",
+        "end_exclusive": "2017-01-01",
+        "metric": "PM2.5",
+        "stations": [
+          "Aotizhongxin",
+          "Changping",
+          "Dingling",
+          "Dongsi",
+          "Guanyuan",
+          "Gucheng",
+          "Huairou",
+          "Nongzhanguan",
+          "Shunyi",
+          "Tiantan",
+          "Wanliu",
+          "Wanshouxigong"
+        ],
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "compare"
+      },
+      "repetitions": 20,
+      "median_ms": 309.54833299999507,
+      "p95_ms": 339.269120800002,
+      "response_bytes": 749861,
+      "samples": [
+        {
+          "compute_ms": 301.43158299999584,
+          "serialization_ms": 5.518625000000554,
+          "total_ms": 306.9502079999964
+        },
+        {
+          "compute_ms": 303.81741699999765,
+          "serialization_ms": 5.524207999997088,
+          "total_ms": 309.34162499999474
+        },
+        {
+          "compute_ms": 304.54491600000466,
+          "serialization_ms": 5.368249999996522,
+          "total_ms": 309.9131660000012
+        },
+        {
+          "compute_ms": 333.0291669999994,
+          "serialization_ms": 5.485374999999237,
+          "total_ms": 338.51454199999864
+        },
+        {
+          "compute_ms": 303.3564170000034,
+          "serialization_ms": 5.441707999999323,
+          "total_ms": 308.7981250000027
+        },
+        {
+          "compute_ms": 304.5767500000025,
+          "serialization_ms": 5.494665999997039,
+          "total_ms": 310.07141599999954
+        },
+        {
+          "compute_ms": 302.1700420000002,
+          "serialization_ms": 5.508875000003854,
+          "total_ms": 307.67891700000405
+        },
+        {
+          "compute_ms": 334.25758300000297,
+          "serialization_ms": 5.552957999995556,
+          "total_ms": 339.8105409999985
+        },
+        {
+          "compute_ms": 302.7680830000037,
+          "serialization_ms": 5.517666999999449,
+          "total_ms": 308.28575000000313
+        },
+        {
+          "compute_ms": 304.2101659999972,
+          "serialization_ms": 5.544874999998228,
+          "total_ms": 309.7550409999954
+        },
+        {
+          "compute_ms": 304.85541699999885,
+          "serialization_ms": 5.451750000005973,
+          "total_ms": 310.3071670000048
+        },
+        {
+          "compute_ms": 302.3761669999985,
+          "serialization_ms": 5.547583000002021,
+          "total_ms": 307.9237500000005
+        },
+        {
+          "compute_ms": 333.68358300000267,
+          "serialization_ms": 5.557041999999512,
+          "total_ms": 339.2406250000022
+        },
+        {
+          "compute_ms": 301.7532090000046,
+          "serialization_ms": 5.454000000000292,
+          "total_ms": 307.20720900000487
+        },
+        {
+          "compute_ms": 303.2779169999955,
+          "serialization_ms": 5.413875000002122,
+          "total_ms": 308.69179199999763
+        },
+        {
+          "compute_ms": 302.57112500000005,
+          "serialization_ms": 5.457292000002667,
+          "total_ms": 308.0284170000027
+        },
+        {
+          "compute_ms": 333.60904100000255,
+          "serialization_ms": 5.544749999998544,
+          "total_ms": 339.1537910000011
+        },
+        {
+          "compute_ms": 317.8262079999996,
+          "serialization_ms": 5.418792000000394,
+          "total_ms": 323.245
+        },
+        {
+          "compute_ms": 305.5777080000013,
+          "serialization_ms": 5.52808299999441,
+          "total_ms": 311.1057909999957
+        },
+        {
+          "compute_ms": 301.80250000000086,
+          "serialization_ms": 5.611542000004022,
+          "total_ms": 307.4140420000049
+        }
+      ]
+    },
+    {
+      "scope": "four_years",
+      "plan": {
+        "start": "2013-03-01",
+        "end_exclusive": "2017-03-01",
+        "metric": "PM2.5",
+        "stations": [
+          "Aotizhongxin",
+          "Changping",
+          "Dingling",
+          "Dongsi",
+          "Guanyuan",
+          "Gucheng",
+          "Huairou",
+          "Nongzhanguan",
+          "Shunyi",
+          "Tiantan",
+          "Wanliu",
+          "Wanshouxigong"
+        ],
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "compare"
+      },
+      "repetitions": 20,
+      "median_ms": 1071.740478999999,
+      "p95_ms": 1123.4509805999999,
+      "response_bytes": 2957866,
+      "samples": [
+        {
+          "compute_ms": 1043.454167,
+          "serialization_ms": 21.445417000002465,
+          "total_ms": 1064.8995840000025
+        },
+        {
+          "compute_ms": 1060.4340410000007,
+          "serialization_ms": 21.511584000002415,
+          "total_ms": 1081.945625000003
+        },
+        {
+          "compute_ms": 1093.1420829999965,
+          "serialization_ms": 23.223708000003285,
+          "total_ms": 1116.3657909999997
+        },
+        {
+          "compute_ms": 1236.3837500000018,
+          "serialization_ms": 21.685832999999377,
+          "total_ms": 1258.069583000001
+        },
+        {
+          "compute_ms": 1044.3436659999961,
+          "serialization_ms": 21.239250000007814,
+          "total_ms": 1065.582916000004
+        },
+        {
+          "compute_ms": 1057.4672090000092,
+          "serialization_ms": 21.78858299998865,
+          "total_ms": 1079.2557919999979
+        },
+        {
+          "compute_ms": 1046.0829579999995,
+          "serialization_ms": 21.49341700000207,
+          "total_ms": 1067.5763750000015
+        },
+        {
+          "compute_ms": 1080.6627080000055,
+          "serialization_ms": 22.045875000003434,
+          "total_ms": 1102.708583000009
+        },
+        {
+          "compute_ms": 1048.7159580000025,
+          "serialization_ms": 21.418667000006053,
+          "total_ms": 1070.1346250000086
+        },
+        {
+          "compute_ms": 1045.9198749999955,
+          "serialization_ms": 21.808542000002262,
+          "total_ms": 1067.728416999998
+        },
+        {
+          "compute_ms": 1046.8780839999995,
+          "serialization_ms": 21.268915999996807,
+          "total_ms": 1068.1469999999963
+        },
+        {
+          "compute_ms": 1084.9524580000036,
+          "serialization_ms": 21.311582999999246,
+          "total_ms": 1106.2640410000029
+        },
+        {
+          "compute_ms": 1065.110040999997,
+          "serialization_ms": 21.05895900000121,
+          "total_ms": 1086.168999999998
+        },
+        {
+          "compute_ms": 1046.68054199999,
+          "serialization_ms": 21.12608299999863,
+          "total_ms": 1067.8066249999888
+        },
+        {
+          "compute_ms": 1081.279000000009,
+          "serialization_ms": 21.392582999993692,
+          "total_ms": 1102.671583000003
+        },
+        {
+          "compute_ms": 1052.4819159999906,
+          "serialization_ms": 20.864416999998525,
+          "total_ms": 1073.3463329999893
+        },
+        {
+          "compute_ms": 1045.9499170000015,
+          "serialization_ms": 21.066332999993165,
+          "total_ms": 1067.0162499999947
+        },
+        {
+          "compute_ms": 1046.2456670000079,
+          "serialization_ms": 21.292457999990688,
+          "total_ms": 1067.5381249999987
+        },
+        {
+          "compute_ms": 1083.837625000001,
+          "serialization_ms": 21.406541999994033,
+          "total_ms": 1105.244166999995
+        },
+        {
+          "compute_ms": 1045.147916000005,
+          "serialization_ms": 21.102291999994804,
+          "total_ms": 1066.2502079999995
+        }
+      ]
+    }
+  ]
+}

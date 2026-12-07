@@ -1,0 +1,2049 @@
+{
+  "aggregation": [
+    {
+      "metric": "PM2.5",
+      "alignment": "intersection",
+      "threshold": 16,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 2.1316282072803006e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 4.263256414560601e-14
+      }
+    },
+    {
+      "metric": "PM2.5",
+      "alignment": "intersection",
+      "threshold": 18,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 4.547473508864641e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 4.263256414560601e-14
+      }
+    },
+    {
+      "metric": "PM2.5",
+      "alignment": "intersection",
+      "threshold": 20,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 2.984279490192421e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 4.263256414560601e-14
+      }
+    },
+    {
+      "metric": "PM2.5",
+      "alignment": "available",
+      "threshold": 16,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 1.9895196601282805e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 4.263256414560601e-14
+      }
+    },
+    {
+      "metric": "PM2.5",
+      "alignment": "available",
+      "threshold": 18,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 1.1368683772161603e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 4.263256414560601e-14
+      }
+    },
+    {
+      "metric": "PM2.5",
+      "alignment": "available",
+      "threshold": 20,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 4.263256414560601e-14,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 4.263256414560601e-14
+      }
+    },
+    {
+      "metric": "PM10",
+      "alignment": "intersection",
+      "threshold": 16,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 3.694822225952521e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 2.842170943040401e-14
+      }
+    },
+    {
+      "metric": "PM10",
+      "alignment": "intersection",
+      "threshold": 18,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 6.110667527536862e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 2.842170943040401e-14
+      }
+    },
+    {
+      "metric": "PM10",
+      "alignment": "intersection",
+      "threshold": 20,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 5.115907697472721e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 2.842170943040401e-14
+      }
+    },
+    {
+      "metric": "PM10",
+      "alignment": "available",
+      "threshold": 16,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 3.836930773104541e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 2.842170943040401e-14
+      }
+    },
+    {
+      "metric": "PM10",
+      "alignment": "available",
+      "threshold": 18,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 4.405364961712621e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 2.842170943040401e-14
+      }
+    },
+    {
+      "metric": "PM10",
+      "alignment": "available",
+      "threshold": 20,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 3.836930773104541e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 2.842170943040401e-14
+      }
+    },
+    {
+      "metric": "SO2",
+      "alignment": "intersection",
+      "threshold": 16,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 6.039613253960852e-14,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 1.5987211554602254e-14
+      }
+    },
+    {
+      "metric": "SO2",
+      "alignment": "intersection",
+      "threshold": 18,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 3.197442310920451e-14,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 1.5987211554602254e-14
+      }
+    },
+    {
+      "metric": "SO2",
+      "alignment": "intersection",
+      "threshold": 20,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 1.0658141036401503e-14,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 1.5987211554602254e-14
+      }
+    },
+    {
+      "metric": "SO2",
+      "alignment": "available",
+      "threshold": 16,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 6.394884621840902e-14,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 1.5987211554602254e-14
+      }
+    },
+    {
+      "metric": "SO2",
+      "alignment": "available",
+      "threshold": 18,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 6.039613253960852e-14,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 1.5987211554602254e-14
+      }
+    },
+    {
+      "metric": "SO2",
+      "alignment": "available",
+      "threshold": 20,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 5.861977570020827e-14,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 1.5987211554602254e-14
+      }
+    },
+    {
+      "metric": "NO2",
+      "alignment": "intersection",
+      "threshold": 16,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 1.4210854715202004e-14,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 7.105427357601002e-15
+      }
+    },
+    {
+      "metric": "NO2",
+      "alignment": "intersection",
+      "threshold": 18,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 1.0658141036401503e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 7.105427357601002e-15
+      }
+    },
+    {
+      "metric": "NO2",
+      "alignment": "intersection",
+      "threshold": 20,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 2.1316282072803006e-14,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 7.105427357601002e-15
+      }
+    },
+    {
+      "metric": "NO2",
+      "alignment": "available",
+      "threshold": 16,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 2.0605739337042905e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 7.105427357601002e-15
+      }
+    },
+    {
+      "metric": "NO2",
+      "alignment": "available",
+      "threshold": 18,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 1.9895196601282805e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 7.105427357601002e-15
+      }
+    },
+    {
+      "metric": "NO2",
+      "alignment": "available",
+      "threshold": 20,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 1.9895196601282805e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 7.105427357601002e-15
+      }
+    },
+    {
+      "metric": "CO",
+      "alignment": "intersection",
+      "threshold": 16,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 2.2737367544323206e-12,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 0.0
+      }
+    },
+    {
+      "metric": "CO",
+      "alignment": "intersection",
+      "threshold": 18,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 6.821210263296962e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 0.0
+      }
+    },
+    {
+      "metric": "CO",
+      "alignment": "intersection",
+      "threshold": 20,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 1.5916157281026244e-12,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 0.0
+      }
+    },
+    {
+      "metric": "CO",
+      "alignment": "available",
+      "threshold": 16,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 6.366462912410498e-12,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 0.0
+      }
+    },
+    {
+      "metric": "CO",
+      "alignment": "available",
+      "threshold": 18,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 4.092726157978177e-12,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 0.0
+      }
+    },
+    {
+      "metric": "CO",
+      "alignment": "available",
+      "threshold": 20,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 5.229594535194337e-12,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 0.0
+      }
+    },
+    {
+      "metric": "O3",
+      "alignment": "intersection",
+      "threshold": 16,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 2.4158453015843406e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 2.842170943040401e-14
+      }
+    },
+    {
+      "metric": "O3",
+      "alignment": "intersection",
+      "threshold": 18,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 1.3500311979441904e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 2.842170943040401e-14
+      }
+    },
+    {
+      "metric": "O3",
+      "alignment": "intersection",
+      "threshold": 20,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 7.105427357601002e-14,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 2.842170943040401e-14
+      }
+    },
+    {
+      "metric": "O3",
+      "alignment": "available",
+      "threshold": 16,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 2.7711166694643907e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 2.842170943040401e-14
+      }
+    },
+    {
+      "metric": "O3",
+      "alignment": "available",
+      "threshold": 18,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 2.4868995751603507e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 2.842170943040401e-14
+      }
+    },
+    {
+      "metric": "O3",
+      "alignment": "available",
+      "threshold": 20,
+      "passed": true,
+      "absolute_differences": {
+        "mean": 2.6290081223123707e-13,
+        "station_days": 0,
+        "dates": 0,
+        "valid_hours": 0,
+        "total_hours": 0,
+        "included_hours": 0,
+        "hourly_weighted_mean": 2.842170943040401e-14
+      }
+    }
+  ],
+  "spearman": [
+    {
+      "metric": "PM2.5",
+      "a": "PM2.5",
+      "b": "PM2.5",
+      "n": 14136,
+      "reference_rho": 0.9999999999999999,
+      "product_rho": 1.0,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "PM2.5",
+      "b": "WSPM",
+      "n": 14136,
+      "reference_rho": -0.45502401561086886,
+      "product_rho": -0.45502401561086886,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "PM2.5",
+      "b": "TEMP",
+      "n": 14135,
+      "reference_rho": -0.06939990909599664,
+      "product_rho": -0.06939990909599665,
+      "absolute_difference": 1.3877787807814457e-17,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "PM2.5",
+      "b": "PRES",
+      "n": 14135,
+      "reference_rho": -0.032945097200330314,
+      "product_rho": -0.032945097200330314,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "PM2.5",
+      "b": "DEWP",
+      "n": 14135,
+      "reference_rho": 0.17938829234370526,
+      "product_rho": 0.17938829234370526,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "WSPM",
+      "b": "PM2.5",
+      "n": 14136,
+      "reference_rho": -0.45502401561086886,
+      "product_rho": -0.45502401561086886,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "WSPM",
+      "b": "WSPM",
+      "n": 14136,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "WSPM",
+      "b": "TEMP",
+      "n": 14135,
+      "reference_rho": -0.050036257457484565,
+      "product_rho": -0.050036257457484565,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "WSPM",
+      "b": "PRES",
+      "n": 14135,
+      "reference_rho": 0.06930994403369108,
+      "product_rho": 0.06930994403369109,
+      "absolute_difference": 1.3877787807814457e-17,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "WSPM",
+      "b": "DEWP",
+      "n": 14135,
+      "reference_rho": -0.31982789603654393,
+      "product_rho": -0.31982789603654393,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "TEMP",
+      "b": "PM2.5",
+      "n": 14135,
+      "reference_rho": -0.06939990909599664,
+      "product_rho": -0.06939990909599665,
+      "absolute_difference": 1.3877787807814457e-17,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "TEMP",
+      "b": "WSPM",
+      "n": 14135,
+      "reference_rho": -0.050036257457484565,
+      "product_rho": -0.050036257457484565,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "TEMP",
+      "b": "TEMP",
+      "n": 14135,
+      "reference_rho": 0.9999999999999999,
+      "product_rho": 1.0,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "TEMP",
+      "b": "PRES",
+      "n": 14135,
+      "reference_rho": -0.8501960478312943,
+      "product_rho": -0.8501960478312943,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "TEMP",
+      "b": "DEWP",
+      "n": 14135,
+      "reference_rho": 0.8905870042817314,
+      "product_rho": 0.8905870042817314,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "PRES",
+      "b": "PM2.5",
+      "n": 14135,
+      "reference_rho": -0.03294509720033031,
+      "product_rho": -0.032945097200330314,
+      "absolute_difference": 6.938893903907228e-18,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "PRES",
+      "b": "WSPM",
+      "n": 14135,
+      "reference_rho": 0.06930994403369108,
+      "product_rho": 0.06930994403369109,
+      "absolute_difference": 1.3877787807814457e-17,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "PRES",
+      "b": "TEMP",
+      "n": 14135,
+      "reference_rho": -0.8501960478312943,
+      "product_rho": -0.8501960478312943,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "PRES",
+      "b": "PRES",
+      "n": 14135,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "PRES",
+      "b": "DEWP",
+      "n": 14135,
+      "reference_rho": -0.7798248191306945,
+      "product_rho": -0.7798248191306945,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "DEWP",
+      "b": "PM2.5",
+      "n": 14135,
+      "reference_rho": 0.17938829234370526,
+      "product_rho": 0.17938829234370526,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "DEWP",
+      "b": "WSPM",
+      "n": 14135,
+      "reference_rho": -0.31982789603654393,
+      "product_rho": -0.31982789603654393,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "DEWP",
+      "b": "TEMP",
+      "n": 14135,
+      "reference_rho": 0.8905870042817314,
+      "product_rho": 0.8905870042817314,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "DEWP",
+      "b": "PRES",
+      "n": 14135,
+      "reference_rho": -0.7798248191306945,
+      "product_rho": -0.7798248191306945,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM2.5",
+      "a": "DEWP",
+      "b": "DEWP",
+      "n": 14135,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "PM10",
+      "b": "PM10",
+      "n": 15132,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "PM10",
+      "b": "WSPM",
+      "n": 15132,
+      "reference_rho": -0.35147560635039127,
+      "product_rho": -0.35147560635039127,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "PM10",
+      "b": "TEMP",
+      "n": 15131,
+      "reference_rho": -0.050490144033183304,
+      "product_rho": -0.05049014403318331,
+      "absolute_difference": 6.938893903907228e-18,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "PM10",
+      "b": "PRES",
+      "n": 15131,
+      "reference_rho": -0.05198228943926185,
+      "product_rho": -0.05198228943926185,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "PM10",
+      "b": "DEWP",
+      "n": 15131,
+      "reference_rho": 0.09591476696755724,
+      "product_rho": 0.09591476696755726,
+      "absolute_difference": 1.3877787807814457e-17,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "WSPM",
+      "b": "PM10",
+      "n": 15132,
+      "reference_rho": -0.35147560635039127,
+      "product_rho": -0.35147560635039127,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "WSPM",
+      "b": "WSPM",
+      "n": 15132,
+      "reference_rho": 0.9999999999999998,
+      "product_rho": 1.0,
+      "absolute_difference": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "WSPM",
+      "b": "TEMP",
+      "n": 15131,
+      "reference_rho": -0.050742294824941636,
+      "product_rho": -0.05074229482494165,
+      "absolute_difference": 1.3877787807814457e-17,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "WSPM",
+      "b": "PRES",
+      "n": 15131,
+      "reference_rho": 0.07121930624688126,
+      "product_rho": 0.07121930624688128,
+      "absolute_difference": 1.3877787807814457e-17,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "WSPM",
+      "b": "DEWP",
+      "n": 15131,
+      "reference_rho": -0.32137513186672717,
+      "product_rho": -0.3213751318667273,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "TEMP",
+      "b": "PM10",
+      "n": 15131,
+      "reference_rho": -0.050490144033183304,
+      "product_rho": -0.05049014403318331,
+      "absolute_difference": 6.938893903907228e-18,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "TEMP",
+      "b": "WSPM",
+      "n": 15131,
+      "reference_rho": -0.05074229482494164,
+      "product_rho": -0.05074229482494165,
+      "absolute_difference": 6.938893903907228e-18,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "TEMP",
+      "b": "TEMP",
+      "n": 15131,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "TEMP",
+      "b": "PRES",
+      "n": 15131,
+      "reference_rho": -0.8534408468667164,
+      "product_rho": -0.8534408468667164,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "TEMP",
+      "b": "DEWP",
+      "n": 15131,
+      "reference_rho": 0.8904778188257295,
+      "product_rho": 0.8904778188257297,
+      "absolute_difference": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "PRES",
+      "b": "PM10",
+      "n": 15131,
+      "reference_rho": -0.05198228943926185,
+      "product_rho": -0.05198228943926185,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "PRES",
+      "b": "WSPM",
+      "n": 15131,
+      "reference_rho": 0.07121930624688126,
+      "product_rho": 0.07121930624688128,
+      "absolute_difference": 1.3877787807814457e-17,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "PRES",
+      "b": "TEMP",
+      "n": 15131,
+      "reference_rho": -0.8534408468667163,
+      "product_rho": -0.8534408468667164,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "PRES",
+      "b": "PRES",
+      "n": 15131,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "PRES",
+      "b": "DEWP",
+      "n": 15131,
+      "reference_rho": -0.7829500266581402,
+      "product_rho": -0.7829500266581402,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "DEWP",
+      "b": "PM10",
+      "n": 15131,
+      "reference_rho": 0.09591476696755724,
+      "product_rho": 0.09591476696755726,
+      "absolute_difference": 1.3877787807814457e-17,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "DEWP",
+      "b": "WSPM",
+      "n": 15131,
+      "reference_rho": -0.32137513186672717,
+      "product_rho": -0.3213751318667273,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "DEWP",
+      "b": "TEMP",
+      "n": 15131,
+      "reference_rho": 0.8904778188257295,
+      "product_rho": 0.8904778188257297,
+      "absolute_difference": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "DEWP",
+      "b": "PRES",
+      "n": 15131,
+      "reference_rho": -0.7829500266581402,
+      "product_rho": -0.7829500266581402,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "PM10",
+      "a": "DEWP",
+      "b": "DEWP",
+      "n": 15131,
+      "reference_rho": 0.9999999999999998,
+      "product_rho": 1.0,
+      "absolute_difference": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "SO2",
+      "b": "SO2",
+      "n": 14088,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "SO2",
+      "b": "WSPM",
+      "n": 14088,
+      "reference_rho": -0.16527291618641216,
+      "product_rho": -0.1652729161864121,
+      "absolute_difference": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "SO2",
+      "b": "TEMP",
+      "n": 14087,
+      "reference_rho": -0.5037144481436971,
+      "product_rho": -0.5037144481436973,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "SO2",
+      "b": "PRES",
+      "n": 14087,
+      "reference_rho": 0.3723988465893838,
+      "product_rho": 0.3723988465893838,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "SO2",
+      "b": "DEWP",
+      "n": 14087,
+      "reference_rho": -0.43713997470329247,
+      "product_rho": -0.43713997470329247,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "WSPM",
+      "b": "SO2",
+      "n": 14088,
+      "reference_rho": -0.16527291618641213,
+      "product_rho": -0.1652729161864121,
+      "absolute_difference": 2.7755575615628914e-17,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "WSPM",
+      "b": "WSPM",
+      "n": 14088,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "WSPM",
+      "b": "TEMP",
+      "n": 14087,
+      "reference_rho": -0.03600820109185748,
+      "product_rho": -0.03600820109185748,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "WSPM",
+      "b": "PRES",
+      "n": 14087,
+      "reference_rho": 0.05314928778271258,
+      "product_rho": 0.05314928778271258,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "WSPM",
+      "b": "DEWP",
+      "n": 14087,
+      "reference_rho": -0.30975823700335553,
+      "product_rho": -0.30975823700335553,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "TEMP",
+      "b": "SO2",
+      "n": 14087,
+      "reference_rho": -0.5037144481436973,
+      "product_rho": -0.5037144481436973,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "TEMP",
+      "b": "WSPM",
+      "n": 14087,
+      "reference_rho": -0.03600820109185748,
+      "product_rho": -0.03600820109185748,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "TEMP",
+      "b": "TEMP",
+      "n": 14087,
+      "reference_rho": 0.9999999999999999,
+      "product_rho": 1.0,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "TEMP",
+      "b": "PRES",
+      "n": 14087,
+      "reference_rho": -0.8511775072300117,
+      "product_rho": -0.8511775072300118,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "TEMP",
+      "b": "DEWP",
+      "n": 14087,
+      "reference_rho": 0.889879222483679,
+      "product_rho": 0.8898792224836792,
+      "absolute_difference": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "PRES",
+      "b": "SO2",
+      "n": 14087,
+      "reference_rho": 0.37239884658938377,
+      "product_rho": 0.3723988465893838,
+      "absolute_difference": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "PRES",
+      "b": "WSPM",
+      "n": 14087,
+      "reference_rho": 0.05314928778271258,
+      "product_rho": 0.05314928778271258,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "PRES",
+      "b": "TEMP",
+      "n": 14087,
+      "reference_rho": -0.8511775072300118,
+      "product_rho": -0.8511775072300118,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "PRES",
+      "b": "PRES",
+      "n": 14087,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "PRES",
+      "b": "DEWP",
+      "n": 14087,
+      "reference_rho": -0.7769100361854431,
+      "product_rho": -0.7769100361854432,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "DEWP",
+      "b": "SO2",
+      "n": 14087,
+      "reference_rho": -0.4371399747032924,
+      "product_rho": -0.43713997470329247,
+      "absolute_difference": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "DEWP",
+      "b": "WSPM",
+      "n": 14087,
+      "reference_rho": -0.30975823700335553,
+      "product_rho": -0.30975823700335553,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "DEWP",
+      "b": "TEMP",
+      "n": 14087,
+      "reference_rho": 0.889879222483679,
+      "product_rho": 0.8898792224836792,
+      "absolute_difference": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "DEWP",
+      "b": "PRES",
+      "n": 14087,
+      "reference_rho": -0.7769100361854431,
+      "product_rho": -0.7769100361854432,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "SO2",
+      "a": "DEWP",
+      "b": "DEWP",
+      "n": 14087,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "NO2",
+      "b": "NO2",
+      "n": 13128,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "NO2",
+      "b": "WSPM",
+      "n": 13128,
+      "reference_rho": -0.5131100336793126,
+      "product_rho": -0.5131100336793126,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "NO2",
+      "b": "TEMP",
+      "n": 13127,
+      "reference_rho": -0.289187938120055,
+      "product_rho": -0.289187938120055,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "NO2",
+      "b": "PRES",
+      "n": 13127,
+      "reference_rho": 0.2512990598386009,
+      "product_rho": 0.2512990598386009,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "NO2",
+      "b": "DEWP",
+      "n": 13127,
+      "reference_rho": -0.11682306999093935,
+      "product_rho": -0.11682306999093936,
+      "absolute_difference": 1.3877787807814457e-17,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "WSPM",
+      "b": "NO2",
+      "n": 13128,
+      "reference_rho": -0.5131100336793126,
+      "product_rho": -0.5131100336793126,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "WSPM",
+      "b": "WSPM",
+      "n": 13128,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "WSPM",
+      "b": "TEMP",
+      "n": 13127,
+      "reference_rho": -0.032895908536025434,
+      "product_rho": -0.032895908536025434,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "WSPM",
+      "b": "PRES",
+      "n": 13127,
+      "reference_rho": 0.0611281156212477,
+      "product_rho": 0.0611281156212477,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "WSPM",
+      "b": "DEWP",
+      "n": 13127,
+      "reference_rho": -0.29817771690989137,
+      "product_rho": -0.2981777169098914,
+      "absolute_difference": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "TEMP",
+      "b": "NO2",
+      "n": 13127,
+      "reference_rho": -0.289187938120055,
+      "product_rho": -0.289187938120055,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "TEMP",
+      "b": "WSPM",
+      "n": 13127,
+      "reference_rho": -0.032895908536025434,
+      "product_rho": -0.032895908536025434,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "TEMP",
+      "b": "TEMP",
+      "n": 13127,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "TEMP",
+      "b": "PRES",
+      "n": 13127,
+      "reference_rho": -0.8587035471202171,
+      "product_rho": -0.858703547120217,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "TEMP",
+      "b": "DEWP",
+      "n": 13127,
+      "reference_rho": 0.8940103058677785,
+      "product_rho": 0.8940103058677784,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "PRES",
+      "b": "NO2",
+      "n": 13127,
+      "reference_rho": 0.2512990598386009,
+      "product_rho": 0.2512990598386009,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "PRES",
+      "b": "WSPM",
+      "n": 13127,
+      "reference_rho": 0.0611281156212477,
+      "product_rho": 0.0611281156212477,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "PRES",
+      "b": "TEMP",
+      "n": 13127,
+      "reference_rho": -0.8587035471202171,
+      "product_rho": -0.858703547120217,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "PRES",
+      "b": "PRES",
+      "n": 13127,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "PRES",
+      "b": "DEWP",
+      "n": 13127,
+      "reference_rho": -0.7935435063124457,
+      "product_rho": -0.7935435063124457,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "DEWP",
+      "b": "NO2",
+      "n": 13127,
+      "reference_rho": -0.11682306999093936,
+      "product_rho": -0.11682306999093936,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "DEWP",
+      "b": "WSPM",
+      "n": 13127,
+      "reference_rho": -0.29817771690989137,
+      "product_rho": -0.2981777169098914,
+      "absolute_difference": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "DEWP",
+      "b": "TEMP",
+      "n": 13127,
+      "reference_rho": 0.8940103058677785,
+      "product_rho": 0.8940103058677784,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "DEWP",
+      "b": "PRES",
+      "n": 13127,
+      "reference_rho": -0.7935435063124457,
+      "product_rho": -0.7935435063124457,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "NO2",
+      "a": "DEWP",
+      "b": "DEWP",
+      "n": 13127,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "CO",
+      "b": "CO",
+      "n": 12336,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "CO",
+      "b": "WSPM",
+      "n": 12336,
+      "reference_rho": -0.5101905572929499,
+      "product_rho": -0.5101905572929498,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "CO",
+      "b": "TEMP",
+      "n": 12336,
+      "reference_rho": -0.301274782140328,
+      "product_rho": -0.30127478214032793,
+      "absolute_difference": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "CO",
+      "b": "PRES",
+      "n": 12336,
+      "reference_rho": 0.20421462989581088,
+      "product_rho": 0.2042146298958109,
+      "absolute_difference": 2.7755575615628914e-17,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "CO",
+      "b": "DEWP",
+      "n": 12336,
+      "reference_rho": -0.031974821703490815,
+      "product_rho": -0.03197482170349081,
+      "absolute_difference": 6.938893903907228e-18,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "WSPM",
+      "b": "CO",
+      "n": 12336,
+      "reference_rho": -0.5101905572929498,
+      "product_rho": -0.5101905572929498,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "WSPM",
+      "b": "WSPM",
+      "n": 12336,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "WSPM",
+      "b": "TEMP",
+      "n": 12336,
+      "reference_rho": -0.02220112191295273,
+      "product_rho": -0.02220112191295273,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "WSPM",
+      "b": "PRES",
+      "n": 12336,
+      "reference_rho": 0.048247814886582245,
+      "product_rho": 0.048247814886582245,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "WSPM",
+      "b": "DEWP",
+      "n": 12336,
+      "reference_rho": -0.29699795809713303,
+      "product_rho": -0.29699795809713303,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "TEMP",
+      "b": "CO",
+      "n": 12336,
+      "reference_rho": -0.301274782140328,
+      "product_rho": -0.30127478214032793,
+      "absolute_difference": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "TEMP",
+      "b": "WSPM",
+      "n": 12336,
+      "reference_rho": -0.022201121912952728,
+      "product_rho": -0.02220112191295273,
+      "absolute_difference": 3.469446951953614e-18,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "TEMP",
+      "b": "TEMP",
+      "n": 12336,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "TEMP",
+      "b": "PRES",
+      "n": 12336,
+      "reference_rho": -0.8539669136416661,
+      "product_rho": -0.8539669136416662,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "TEMP",
+      "b": "DEWP",
+      "n": 12336,
+      "reference_rho": 0.887747538011833,
+      "product_rho": 0.887747538011833,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "PRES",
+      "b": "CO",
+      "n": 12336,
+      "reference_rho": 0.20421462989581085,
+      "product_rho": 0.2042146298958109,
+      "absolute_difference": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "PRES",
+      "b": "WSPM",
+      "n": 12336,
+      "reference_rho": 0.048247814886582245,
+      "product_rho": 0.048247814886582245,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "PRES",
+      "b": "TEMP",
+      "n": 12336,
+      "reference_rho": -0.8539669136416662,
+      "product_rho": -0.8539669136416662,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "PRES",
+      "b": "PRES",
+      "n": 12336,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "PRES",
+      "b": "DEWP",
+      "n": 12336,
+      "reference_rho": -0.7776724446230422,
+      "product_rho": -0.7776724446230422,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "DEWP",
+      "b": "CO",
+      "n": 12336,
+      "reference_rho": -0.031974821703490815,
+      "product_rho": -0.03197482170349081,
+      "absolute_difference": 6.938893903907228e-18,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "DEWP",
+      "b": "WSPM",
+      "n": 12336,
+      "reference_rho": -0.29699795809713303,
+      "product_rho": -0.29699795809713303,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "DEWP",
+      "b": "TEMP",
+      "n": 12336,
+      "reference_rho": 0.887747538011833,
+      "product_rho": 0.887747538011833,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "DEWP",
+      "b": "PRES",
+      "n": 12336,
+      "reference_rho": -0.7776724446230423,
+      "product_rho": -0.7776724446230422,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "CO",
+      "a": "DEWP",
+      "b": "DEWP",
+      "n": 12336,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "O3",
+      "b": "O3",
+      "n": 13176,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "O3",
+      "b": "WSPM",
+      "n": 13176,
+      "reference_rho": 0.30576057038287724,
+      "product_rho": 0.30576057038287724,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "O3",
+      "b": "TEMP",
+      "n": 13175,
+      "reference_rho": 0.6924463777595868,
+      "product_rho": 0.692446377759587,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "O3",
+      "b": "PRES",
+      "n": 13175,
+      "reference_rho": -0.6088041241446258,
+      "product_rho": -0.6088041241446258,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "O3",
+      "b": "DEWP",
+      "n": 13175,
+      "reference_rho": 0.46733678995504335,
+      "product_rho": 0.4673367899550433,
+      "absolute_difference": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "WSPM",
+      "b": "O3",
+      "n": 13176,
+      "reference_rho": 0.3057605703828772,
+      "product_rho": 0.30576057038287724,
+      "absolute_difference": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "WSPM",
+      "b": "WSPM",
+      "n": 13176,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "WSPM",
+      "b": "TEMP",
+      "n": 13175,
+      "reference_rho": -0.08101581230758338,
+      "product_rho": -0.0810158123075834,
+      "absolute_difference": 1.3877787807814457e-17,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "WSPM",
+      "b": "PRES",
+      "n": 13175,
+      "reference_rho": 0.09851751394921725,
+      "product_rho": 0.09851751394921723,
+      "absolute_difference": 1.3877787807814457e-17,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "WSPM",
+      "b": "DEWP",
+      "n": 13175,
+      "reference_rho": -0.3583933632895823,
+      "product_rho": -0.3583933632895823,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "TEMP",
+      "b": "O3",
+      "n": 13175,
+      "reference_rho": 0.6924463777595868,
+      "product_rho": 0.692446377759587,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "TEMP",
+      "b": "WSPM",
+      "n": 13175,
+      "reference_rho": -0.08101581230758338,
+      "product_rho": -0.0810158123075834,
+      "absolute_difference": 1.3877787807814457e-17,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "TEMP",
+      "b": "TEMP",
+      "n": 13175,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "TEMP",
+      "b": "PRES",
+      "n": 13175,
+      "reference_rho": -0.8531972650331682,
+      "product_rho": -0.8531972650331682,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "TEMP",
+      "b": "DEWP",
+      "n": 13175,
+      "reference_rho": 0.8864723271831976,
+      "product_rho": 0.8864723271831975,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "PRES",
+      "b": "O3",
+      "n": 13175,
+      "reference_rho": -0.6088041241446259,
+      "product_rho": -0.6088041241446258,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "PRES",
+      "b": "WSPM",
+      "n": 13175,
+      "reference_rho": 0.09851751394921725,
+      "product_rho": 0.09851751394921723,
+      "absolute_difference": 1.3877787807814457e-17,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "PRES",
+      "b": "TEMP",
+      "n": 13175,
+      "reference_rho": -0.8531972650331682,
+      "product_rho": -0.8531972650331682,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "PRES",
+      "b": "PRES",
+      "n": 13175,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "PRES",
+      "b": "DEWP",
+      "n": 13175,
+      "reference_rho": -0.7806749245628968,
+      "product_rho": -0.7806749245628968,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "DEWP",
+      "b": "O3",
+      "n": 13175,
+      "reference_rho": 0.46733678995504335,
+      "product_rho": 0.4673367899550433,
+      "absolute_difference": 5.551115123125783e-17,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "DEWP",
+      "b": "WSPM",
+      "n": 13175,
+      "reference_rho": -0.3583933632895823,
+      "product_rho": -0.3583933632895823,
+      "absolute_difference": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "DEWP",
+      "b": "TEMP",
+      "n": 13175,
+      "reference_rho": 0.8864723271831976,
+      "product_rho": 0.8864723271831975,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "DEWP",
+      "b": "PRES",
+      "n": 13175,
+      "reference_rho": -0.7806749245628969,
+      "product_rho": -0.7806749245628968,
+      "absolute_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "metric": "O3",
+      "a": "DEWP",
+      "b": "DEWP",
+      "n": 13175,
+      "reference_rho": 1.0,
+      "product_rho": 1.0,
+      "absolute_difference": 0.0,
+      "passed": true
+    }
+  ],
+  "tolerance_mean": 1e-09,
+  "tolerance_rho": 1e-10,
+  "note": "Reference CSV reader, loops and SciPy are independent of product importer/SQL/quantile/rank implementations."
+}

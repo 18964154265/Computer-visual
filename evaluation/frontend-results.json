@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-07",
   "environment": "JSDOM + real ECharts SVG renderer + live local HTTP; no real browser",
   "passed": 11,
   "checks": [

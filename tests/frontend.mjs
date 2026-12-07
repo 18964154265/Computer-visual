@@ -175,7 +175,7 @@ await fs.writeFile(
   "evaluation/frontend-results.json",
   JSON.stringify(
     {
-      date: "2026-12-05",
+      date: new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()),
       environment:
         "JSDOM + real ECharts SVG renderer + live local HTTP; no real browser",
       passed: passed.length,

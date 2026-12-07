@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-07",
   "mode": "deterministic rules; not an LLM evaluation",
   "dataset_sha256": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
-  "engine_sha256": "7170db1b4efe96a053f6ba91a1df7db6f986dca0d02807bae1d4535bd8be9657",
+  "engine_sha256": "2c93ee1c339007d1f28bb03d5ce90238eb2f592e04cda69e67bd729979811a24",
   "cases": [
     {
       "question": "2016年1月奥体中心PM2.5均值",
@@ -20,9 +20,9 @@
         "operation": "mean"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），1 个所选站点，PM2.5。纳入 31 个站点日均值，等权平均为 67.96 μg/m³。有效小时 734，其中纳入日均计算 734；各站比较值见结果表。",
-      "evidence_id": "28b7215b6abd1c1ebbe70a33ea95693f6e4e96a26ce3bb3151c6fb2c77e46b99",
+      "evidence_id": "d3988610fbcb9665e6e6d0e26a786edd0e91a1d40af3d6f21089c4dd88150100",
       "replay_consistent": true,
-      "elapsed_ms": 18.57
+      "elapsed_ms": 18.59
     },
     {
       "question": "比较2016年1月奥体中心和昌平的PM2.5日均值",
@@ -41,9 +41,9 @@
         "operation": "compare"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），2 个所选站点，PM2.5。纳入 62 个站点日均值，等权平均为 61.23 μg/m³。有效小时 1471，其中纳入日均计算 1471；各站比较值见结果表。",
-      "evidence_id": "dbd1ce3309eed624e55efc18aac4d31fcd6c90d65a5ff2a97b5c6d2b38e30612",
+      "evidence_id": "1bbfc3e607dd701f3c4918089246be17c80eb5e2942f986902977bfd4492ffd4",
       "replay_consistent": true,
-      "elapsed_ms": 34.6
+      "elapsed_ms": 36.6
     },
     {
       "question": "2016年1月所有站点PM2.5均值排名",
@@ -72,9 +72,9 @@
         "operation": "rank"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），12 个所选站点，PM2.5。按站点日均值均值由高到低：古城 76.23；万寿西宫 75.58；天坛 71.68；顺义 70.50；农展馆 70.13；东四 69.36；奥体中心 67.96；官园 67.25；万柳 67.08；怀柔 58.60；昌平 54.50；定陵 53.24 μg/m³。",
-      "evidence_id": "c948bb2c666a2f06d67c9b505876adfcc47d26b5e5ba16e6255630a516ddc5d7",
+      "evidence_id": "0254ef737f1eb32f32064111406a793782405bd989e0466e0dc4186fe844407c",
       "replay_consistent": true,
-      "elapsed_ms": 200.94
+      "elapsed_ms": 212.64
     },
     {
       "question": "2016年1月昌平PM2.5与风速的相关性",
@@ -92,9 +92,9 @@
         "operation": "correlation"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），1 个所选站点，PM2.5。与 WSPM 的站点日均值 Spearman 相关系数为 -0.8617，配对样本 31。这是所选样本的描述性相关。",
-      "evidence_id": "658f7b02b7d37c856dfa71437690f50b38eca8ecee159ea5a8ed34a848bbefdf",
+      "evidence_id": "85c4257c956ecf796db3739c1c3fd6fe37b0f0f4c6efc51eb43489df5937d077",
       "replay_consistent": true,
-      "elapsed_ms": 15.21
+      "elapsed_ms": 16.29
     },
     {
       "question": "2016年1月奥体中心PM10均值",
@@ -112,9 +112,9 @@
         "operation": "mean"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），1 个所选站点，PM10。纳入 31 个站点日均值，等权平均为 86.75 μg/m³。有效小时 736，其中纳入日均计算 736；各站比较值见结果表。",
-      "evidence_id": "2634a6eb3d898810b86d92deb2512fcde4564499c42a5c64903d907428696a29",
+      "evidence_id": "c12e1599c51eaee1a2aa6c0ffe00be5359466650a854fcd7f5c05ec8f56a7175",
       "replay_consistent": true,
-      "elapsed_ms": 14.73
+      "elapsed_ms": 15.85
     },
     {
       "question": "比较2016年1月奥体中心和昌平的PM10日均值",
@@ -133,9 +133,9 @@
         "operation": "compare"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），2 个所选站点，PM10。纳入 62 个站点日均值，等权平均为 83.70 μg/m³。有效小时 1475，其中纳入日均计算 1475；各站比较值见结果表。",
-      "evidence_id": "6539ef1e90b056e04bc332a7f31254808ab05c500ee72666e75a4895e8b4fbf2",
+      "evidence_id": "b7949190864f937b36669d6d11dd8e06a24e0add4e9b27c10bd03f13d988f266",
       "replay_consistent": true,
-      "elapsed_ms": 34.68
+      "elapsed_ms": 36.11
     },
     {
       "question": "2016年1月所有站点PM10均值排名",
@@ -164,9 +164,9 @@
         "operation": "rank"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），12 个所选站点，PM10。按站点日均值均值由高到低：古城 96.30；万寿西宫 88.68；东四 87.97；天坛 87.35；奥体中心 86.75；官园 84.90；万柳 81.93；昌平 80.65；农展馆 79.89；顺义 77.60；定陵 72.15；怀柔 66.43 μg/m³。",
-      "evidence_id": "5254e54b0a3b7e692f4f56c8aae365d19a043189e64740fb19fad293a611f8d7",
+      "evidence_id": "4e93cfc270584a9a1aa238c3c60dee409f86e90adc66aa415d87f9c6de321de9",
       "replay_consistent": true,
-      "elapsed_ms": 207.87
+      "elapsed_ms": 209.7
     },
     {
       "question": "2016年1月昌平PM10与风速的相关性",
@@ -184,9 +184,9 @@
         "operation": "correlation"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），1 个所选站点，PM10。与 WSPM 的站点日均值 Spearman 相关系数为 -0.7145，配对样本 31。这是所选样本的描述性相关。",
-      "evidence_id": "bac0320ded31693998edc837ed95146e15169691c9505215ae686cb0015fb880",
+      "evidence_id": "fc52327e5ddb15ffa4500926dc29730e4d8688686d982d308c6662c3b05201ed",
       "replay_consistent": true,
-      "elapsed_ms": 17.92
+      "elapsed_ms": 16.8
     },
     {
       "question": "2016年1月奥体中心SO2均值",
@@ -204,9 +204,9 @@
         "operation": "mean"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），1 个所选站点，SO2。纳入 31 个站点日均值，等权平均为 22.89 μg/m³。有效小时 733，其中纳入日均计算 733；各站比较值见结果表。",
-      "evidence_id": "1911b56764573d235192742e26c49215d9e5a0eed17f4ee6ff67879e0cf70f62",
+      "evidence_id": "ee09abc1c457cac3c4970d3ed751dcc5c24598cc462583f865e22d99a1efe65b",
       "replay_consistent": true,
-      "elapsed_ms": 14.94
+      "elapsed_ms": 16.62
     },
     {
       "question": "比较2016年1月奥体中心和昌平的SO2日均值",
@@ -225,9 +225,9 @@
         "operation": "compare"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），2 个所选站点，SO2。纳入 62 个站点日均值，等权平均为 19.66 μg/m³。有效小时 1476，其中纳入日均计算 1476；各站比较值见结果表。",
-      "evidence_id": "759d653a1b4a7aac510638fe3ac96dbb1da3f96fe2c5f80a5cb2777b6dd4f6f4",
+      "evidence_id": "91e225cf1d8d8c56127c0c87cc425c350927e1fee9acb751ee75250d82d41851",
       "replay_consistent": true,
-      "elapsed_ms": 34.54
+      "elapsed_ms": 37.94
     },
     {
       "question": "2016年1月所有站点SO2均值排名",
@@ -256,9 +256,9 @@
         "operation": "rank"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），12 个所选站点，SO2。按站点日均值均值由高到低：古城 25.40；万寿西宫 25.03；官园 24.10；万柳 24.05；奥体中心 23.57；农展馆 23.18；东四 20.30；天坛 18.46；昌平 16.79；顺义 15.80；定陵 15.74；怀柔 12.14 μg/m³。",
-      "evidence_id": "7906fe415d1e4f4ec23f332e911a3c217f4dd69d3f0a84fb7a415f5046c80928",
+      "evidence_id": "9cb0d5ff06f3cf751c44405145f2cc971f605752474f589aadc2f63c26095117",
       "replay_consistent": true,
-      "elapsed_ms": 201.55
+      "elapsed_ms": 212.29
     },
     {
       "question": "2016年1月昌平SO2与风速的相关性",
@@ -276,9 +276,9 @@
         "operation": "correlation"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），1 个所选站点，SO2。与 WSPM 的站点日均值 Spearman 相关系数为 -0.7133，配对样本 31。这是所选样本的描述性相关。",
-      "evidence_id": "3543903bef1fdba7b9837306cbd5dc7d9721ce277fb085728d1954e96bd3f6e5",
+      "evidence_id": "daaaf0d0abc7781ab7ab34a61aea270b77b624c2cb9b7534386217be50548111",
       "replay_consistent": true,
-      "elapsed_ms": 16.76
+      "elapsed_ms": 16.53
     },
     {
       "question": "2016年1月奥体中心NO2均值",
@@ -296,9 +296,9 @@
         "operation": "mean"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），1 个所选站点，NO2。纳入 29 个站点日均值，等权平均为 55.90 μg/m³。有效小时 713，其中纳入日均计算 690；各站比较值见结果表。",
-      "evidence_id": "a6c3c30f91d5cf33956f731a095756477fc5a868d500f15d8e3cf7d2fb47755b",
+      "evidence_id": "49810cb3e334fb8c13afcf5cecec37f172fc5df7d4121d1c768338db3bae7809",
       "replay_consistent": true,
-      "elapsed_ms": 16.3
+      "elapsed_ms": 16.2
     },
     {
       "question": "比较2016年1月奥体中心和昌平的NO2日均值",
@@ -317,9 +317,9 @@
         "operation": "compare"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），2 个所选站点，NO2。纳入 58 个站点日均值，等权平均为 54.83 μg/m³。有效小时 1455，其中纳入日均计算 1385；各站比较值见结果表。",
-      "evidence_id": "c5c5f52ceae87634768c8595028bc3ee05047b04dd193d07fccd5302f8843969",
+      "evidence_id": "0626875d670274262118541e00a0b0da796a31ddd22ac4002e0b1c2030658f55",
       "replay_consistent": true,
-      "elapsed_ms": 46.08
+      "elapsed_ms": 36.04
     },
     {
       "question": "2016年1月所有站点NO2均值排名",
@@ -348,9 +348,9 @@
         "operation": "rank"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），12 个所选站点，NO2。按站点日均值均值由高到低：农展馆 58.36；天坛 58.14；万柳 56.32；奥体中心 55.90；官园 54.71；昌平 53.76；万寿西宫 51.07；东四 47.94；古城 46.81；顺义 42.64；怀柔 32.79；定陵 28.46 μg/m³。",
-      "evidence_id": "ede9ef0269488e63955ea684b1ec19dee4b3ec925623dbfb177fa28544c06066",
+      "evidence_id": "d43aabb1e9faee93473b6f4f58662d2325e2e13afe321925d8e5d138184bff52",
       "replay_consistent": true,
-      "elapsed_ms": 203.59
+      "elapsed_ms": 239.29
     },
     {
       "question": "2016年1月昌平NO2与风速的相关性",
@@ -368,9 +368,9 @@
         "operation": "correlation"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），1 个所选站点，NO2。与 WSPM 的站点日均值 Spearman 相关系数为 -0.9298，配对样本 31。这是所选样本的描述性相关。",
-      "evidence_id": "9a83bf79f54129eeec5e451787e22610d344f1953e5fa4601928086a212d5b9f",
+      "evidence_id": "314aeef5f8defc75446cd923fd6a869945e62c59808827f5b9b967817c6f5fc8",
       "replay_consistent": true,
-      "elapsed_ms": 15.65
+      "elapsed_ms": 16.54
     },
     {
       "question": "2016年1月奥体中心CO均值",
@@ -388,9 +388,9 @@
         "operation": "mean"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），1 个所选站点，CO。纳入 31 个站点日均值，等权平均为 1807.93 μg/m³。有效小时 733，其中纳入日均计算 733；各站比较值见结果表。",
-      "evidence_id": "e6917c55b9a4e9c72ae795485ee6fba4f15566369829617946dede6dbee033af",
+      "evidence_id": "7bbe7eed66ae45ea2532846568e5043d6287ec3236f13d17cf5c8593ebf16e19",
       "replay_consistent": true,
-      "elapsed_ms": 15.59
+      "elapsed_ms": 16.51
     },
     {
       "question": "比较2016年1月奥体中心和昌平的CO日均值",
@@ -409,9 +409,9 @@
         "operation": "compare"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），2 个所选站点，CO。纳入 62 个站点日均值，等权平均为 1651.47 μg/m³。有效小时 1475，其中纳入日均计算 1475；各站比较值见结果表。",
-      "evidence_id": "ba0063ddfb3b01719bc79683c037e059142eb513b7013a4db086187093289f68",
+      "evidence_id": "59190f3d7be89a2172e0f72f1f66b3e08545b83077b1f6d1099b72d6857e4ca1",
       "replay_consistent": true,
-      "elapsed_ms": 36.24
+      "elapsed_ms": 37.38
     },
     {
       "question": "2016年1月所有站点CO均值排名",
@@ -440,9 +440,9 @@
         "operation": "rank"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），12 个所选站点，CO。按站点日均值均值由高到低：万柳 2136.23；奥体中心 1807.93；古城 1718.63；万寿西宫 1643.22；天坛 1593.54；农展馆 1521.51；昌平 1495.01；官园 1488.44；东四 1465.46；顺义 1384.89；定陵 1322.66；怀柔 1180.25 μg/m³。",
-      "evidence_id": "c9115450b5cb5942cd5c5823770d76b3ac48cb889c8d5ed17c13c5b6f4be7f4c",
+      "evidence_id": "4030123c1051ec5de70c2ff12f59e962df23cc27622d08fe4242d3a46f80044c",
       "replay_consistent": true,
-      "elapsed_ms": 246.73
+      "elapsed_ms": 217.77
     },
     {
       "question": "2016年1月昌平CO与风速的相关性",
@@ -460,9 +460,9 @@
         "operation": "correlation"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），1 个所选站点，CO。与 WSPM 的站点日均值 Spearman 相关系数为 -0.9074，配对样本 31。这是所选样本的描述性相关。",
-      "evidence_id": "97679a236de28d7e8904799bd958381cee559e53413924e2cd8db08de78cad8b",
+      "evidence_id": "c6b99e4cd1fef015b8292e1989c73476d558a0c84791a38a00683ef25d0985f1",
       "replay_consistent": true,
-      "elapsed_ms": 16.48
+      "elapsed_ms": 16.87
     },
     {
       "question": "2016年1月奥体中心O3均值",
@@ -480,9 +480,9 @@
         "operation": "mean"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），1 个所选站点，O3。纳入 31 个站点日均值，等权平均为 32.80 μg/m³。有效小时 719，其中纳入日均计算 719；各站比较值见结果表。",
-      "evidence_id": "c90eef69e375a4679d9ad95876137cf5a7836f6b5428d1b4f68f0607a7789a29",
+      "evidence_id": "4ae327ae658c27bf62ea2ab30259557979dab2627ff767a4dcd1ba5329c0eb9f",
       "replay_consistent": true,
-      "elapsed_ms": 16.61
+      "elapsed_ms": 17.49
     },
     {
       "question": "比较2016年1月奥体中心和昌平的O3日均值",
@@ -501,9 +501,9 @@
         "operation": "compare"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），2 个所选站点，O3。纳入 62 个站点日均值，等权平均为 31.10 μg/m³。有效小时 1462，其中纳入日均计算 1462；各站比较值见结果表。",
-      "evidence_id": "63f1d2c8402f24b77b295d8c5beba1891aa6cb907e1c9b7cafcc421b85cf02df",
+      "evidence_id": "88c43252c530b6d608d19006cab169b53671e6cb25d9ddce40f109b8617ce854",
       "replay_consistent": true,
-      "elapsed_ms": 44.72
+      "elapsed_ms": 39.13
     },
     {
       "question": "2016年1月所有站点O3均值排名",
@@ -532,9 +532,9 @@
         "operation": "rank"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），12 个所选站点，O3。按站点日均值均值由高到低：定陵 45.54；农展馆 34.70；顺义 33.13；奥体中心 32.80；古城 31.71；昌平 29.40；东四 28.98；万寿西宫 28.03；天坛 27.86；万柳 23.76；怀柔 23.40；官园 23.15 μg/m³。",
-      "evidence_id": "16113d1528c1037d0c47797ad6ef5ff920762f0893f392149af1d12fb26410bb",
+      "evidence_id": "d690075c14caee1a2436d22dc1f41cf2261bfaca9e15f2e908ccfd183e153f32",
       "replay_consistent": true,
-      "elapsed_ms": 222.13
+      "elapsed_ms": 212.83
     },
     {
       "question": "2016年1月昌平O3与风速的相关性",
@@ -552,9 +552,9 @@
         "operation": "correlation"
       },
       "answer": "2016-01-01 至 2016-02-01（结束日不含），1 个所选站点，O3。与 WSPM 的站点日均值 Spearman 相关系数为 0.8460，配对样本 31。这是所选样本的描述性相关。",
-      "evidence_id": "946cd7106ed6bdfd781c5a630cd29f8d6055211f502c45e58e40f66d4262968e",
+      "evidence_id": "a67178498a4a1317027467078817c93bde584d8edda72a931687fe74d7b284d4",
       "replay_consistent": true,
-      "elapsed_ms": 22.44
+      "elapsed_ms": 16.5
     },
     {
       "question": "比较2016年1月昌平的日均值",
@@ -565,14 +565,14 @@
     {
       "question": "昌平PM2.5平均值",
       "passed": true,
-      "error": "日期无效，请检查年月日。",
+      "error": "请提供日期，如“2016年1月”，或写“当前范围”。",
       "elapsed_ms": 0.01
     },
     {
       "question": "2018年1月昌平PM2.5均值",
       "passed": true,
       "error": "日期必须在 2013-03-01 至 2017-02-28 内，结束日期不包含在范围中。",
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.1
     },
     {
       "question": "2016年13月昌平PM2.5均值",
@@ -601,8 +601,8 @@
     {
       "question": "比较2016年1月火星站PM2.5均值",
       "passed": true,
-      "error": "未识别站点：火星。请使用界面中的站点名称。",
-      "elapsed_ms": 0.01
+      "error": "未识别的站点、条件或操作：火星。请使用明确站点及均值、比较、排名或相关查询。",
+      "elapsed_ms": 0.08
     }
   ],
   "passed": 32,

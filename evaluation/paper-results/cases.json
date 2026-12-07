@@ -1,0 +1,106 @@
+{
+  "selection": "Across the full dataset, choose the largest complete seven-day mean and smallest non-overlapping complete seven-day mean; ties use earliest date.",
+  "eligible_windows": 675,
+  "cases": [
+    {
+      "name": "high",
+      "start": "2016-12-16",
+      "end_exclusive": "2016-12-23",
+      "mean": 222.2226319875776,
+      "plan": {
+        "metric": "PM2.5",
+        "start": "2016-12-16",
+        "end_exclusive": "2016-12-23",
+        "date_alignment": "intersection",
+        "min_valid_hours": 18,
+        "stations": [
+          "Aotizhongxin",
+          "Changping",
+          "Dingling",
+          "Dongsi",
+          "Guanyuan",
+          "Gucheng",
+          "Huairou",
+          "Nongzhanguan",
+          "Shunyi",
+          "Tiantan",
+          "Wanliu",
+          "Wanshouxigong"
+        ],
+        "weather": "WSPM",
+        "operation": "compare"
+      },
+      "summary": {
+        "total_hours": 2016,
+        "valid_hours": 2014,
+        "missing_or_invalid_hours": 2,
+        "included_hours": 2014,
+        "excluded_valid_hours": 0,
+        "station_days": 84,
+        "dates": 7,
+        "mean": 222.2226319875776,
+        "hourly_weighted_mean": 222.38182720953327
+      },
+      "evidence_id": "21dcb6794c3c895f90194693159861cb4039c1bfecc004169cdd0c32c95a06e4",
+      "hourly_peak": {
+        "station": "Gucheng",
+        "timestamp": "2016-12-20T14:00:00",
+        "pm25": 646.0,
+        "source_file": "PRSA_Data_20130301-20170228/PRSA_Data_Gucheng_20130301-20170228.csv",
+        "source_line": 33376
+      },
+      "wind_correlation": -0.41430792194161575,
+      "wind_pairs": 84
+    },
+    {
+      "name": "low",
+      "start": "2015-08-21",
+      "end_exclusive": "2015-08-28",
+      "mean": 14.35994663964793,
+      "plan": {
+        "metric": "PM2.5",
+        "start": "2015-08-21",
+        "end_exclusive": "2015-08-28",
+        "date_alignment": "intersection",
+        "min_valid_hours": 18,
+        "stations": [
+          "Aotizhongxin",
+          "Changping",
+          "Dingling",
+          "Dongsi",
+          "Guanyuan",
+          "Gucheng",
+          "Huairou",
+          "Nongzhanguan",
+          "Shunyi",
+          "Tiantan",
+          "Wanliu",
+          "Wanshouxigong"
+        ],
+        "weather": "WSPM",
+        "operation": "compare"
+      },
+      "summary": {
+        "total_hours": 2016,
+        "valid_hours": 1978,
+        "missing_or_invalid_hours": 38,
+        "included_hours": 1978,
+        "excluded_valid_hours": 0,
+        "station_days": 84,
+        "dates": 7,
+        "mean": 14.35994663964793,
+        "hourly_weighted_mean": 14.370070778564207
+      },
+      "evidence_id": "b039af1211d0f939da10117e8216cf71f78bc8d16c578c2df701ea906d1d130f",
+      "hourly_peak": {
+        "station": "Wanliu",
+        "timestamp": "2015-08-23T01:00:00",
+        "pm25": 83.0,
+        "source_file": "PRSA_Data_20130301-20170228/PRSA_Data_Wanliu_20130301-20170228.csv",
+        "source_line": 21723
+      },
+      "wind_correlation": 0.3770287545562465,
+      "wind_pairs": 84
+    }
+  ]
+}
