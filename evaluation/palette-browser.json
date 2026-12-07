@@ -1,0 +1,63 @@
+{
+  "observed_at": "2026-12-07T09:53:42.790Z",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "viewport": {
+    "width": 960,
+    "height": 775
+  },
+  "mode": "offline rules; no LLM calls",
+  "matrix": {
+    "range": [
+      -1,
+      1
+    ],
+    "colors": [
+      "#9ca3af",
+      "#ffffff",
+      "#60a5fa"
+    ],
+    "legend": [
+      "正相关（蓝）",
+      "负相关（灰）"
+    ],
+    "labelsVisible": true,
+    "negativeLabel": "-0.86"
+  },
+  "missing": {
+    "count": 39,
+    "symbol": "×",
+    "color": "#e5e7eb"
+  },
+  "errorStyle": {
+    "message": "站点不存在或未选择站点。",
+    "color": "rgb(17, 24, 39)",
+    "background": "rgb(255, 255, 255)",
+    "border": "rgb(17, 24, 39)"
+  },
+  "checks": [
+    "白色顶部与卡片、黑灰文字、蓝色操作",
+    "趋势/箱线/散点统一蓝灰",
+    "灰白蓝相关矩阵保留符号标签和正负图例",
+    "灰色缺失格保留×标记",
+    "错误状态使用黑灰文字与边线"
+  ],
+  "validation_id": "UI-PALETTE-20261207-01",
+  "source_sha256": {
+    "web/app.js": "e1c15bd94d77f7e7c5afbbdc0441b6eeef719253185d9c65b597ff1774a840a5",
+    "web/style.css": "e6fabc3c23684c329b765ec12c99a954893c6474f0cdfc2df0c1065f343b27a0"
+  },
+  "observed_colors": {
+    "header": "#ffffff",
+    "primary_button": "#2563eb",
+    "trend": "#2563eb",
+    "heatmap": [
+      "#eff6ff",
+      "#2563eb",
+      "#1e40af"
+    ],
+    "boxplot_fill": "#f3f4f6",
+    "outliers": "#111827",
+    "scatter": "#2563eb"
+  },
+  "frontend_checks": 17
+}

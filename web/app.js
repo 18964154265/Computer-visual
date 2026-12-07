@@ -12,6 +12,18 @@ let metadata,
   generation = 0,
   recordGeneration = 0;
 const charts = {};
+const palette = {
+  ink: "#111827",
+  muted: "#6b7280",
+  line: "#e5e7eb",
+  gray: "#9ca3af",
+  surface: "#f3f4f6",
+  white: "#ffffff",
+  blue: "#2563eb",
+  deepBlue: "#1e40af",
+  lightBlue: "#eff6ff",
+  midBlue: "#60a5fa",
+};
 const fmt = (v, n = 2) =>
   v == null
     ? "—"
@@ -110,10 +122,13 @@ function chart(id, options) {
   charts[id].setOption(
     {
       animation: false,
+      color: [palette.blue, palette.gray, palette.ink],
+      backgroundColor: palette.white,
+      axisPointer: { lineStyle: { color: palette.gray } },
       textStyle: {
         fontFamily: "-apple-system, PingFang SC, sans-serif",
         fontSize: 12,
-        color: "#596d7b",
+        color: palette.muted,
       },
       ...options,
     },
@@ -175,17 +190,27 @@ function render(r) {
     yAxis: {
       type: "value",
       name: r.unit,
-      splitLine: { lineStyle: { color: "#e9eef3" } },
+      splitLine: { lineStyle: { color: palette.line } },
     },
-    dataZoom: [{ type: "slider", bottom: 10, height: 23 }],
+    dataZoom: [{
+      type: "slider", bottom: 10, height: 23,
+      borderColor: palette.line, backgroundColor: palette.surface,
+      fillerColor: "rgba(37, 99, 235, 0.12)",
+      dataBackground: { lineStyle: { color: palette.gray }, areaStyle: { color: palette.line } },
+      selectedDataBackground: { lineStyle: { color: palette.blue }, areaStyle: { color: palette.blue } },
+      handleStyle: { color: palette.white, borderColor: palette.gray },
+      moveHandleStyle: { color: palette.gray },
+      emphasis: { handleStyle: { borderColor: palette.blue }, moveHandleStyle: { color: palette.blue } },
+    }],
     brush: {
       toolbox: ["lineX", "clear"],
       xAxisIndex: 0,
       brushMode: "single",
+      brushStyle: { color: "rgba(37, 99, 235, 0.12)", borderColor: palette.blue },
       throttleType: "debounce",
       throttleDelay: 300,
     },
-    toolbox: { right: 20 },
+    toolbox: { right: 20, iconStyle: { borderColor: palette.muted }, emphasis: { iconStyle: { borderColor: palette.blue } } },
     series: [
       {
         name: "所选站点平均",
@@ -194,9 +219,9 @@ function render(r) {
         connectNulls: false,
         symbolSize: 5,
         showSymbol: r.dates.length < 40,
-        lineStyle: { width: 2, color: "#22669b" },
-        itemStyle: { color: "#22669b" },
-        areaStyle: { color: "#22669b", opacity: 0.07 },
+        lineStyle: { width: 2, color: palette.blue },
+        itemStyle: { color: palette.blue },
+        areaStyle: { color: palette.blue, opacity: 0.07 },
       },
     ],
   });
@@ -232,8 +257,8 @@ function render(r) {
     else
       missing.push({
         value: [v[0], v[1], 0, v[3], false],
-        label: { show: true, formatter: "×", color: "#596d7b" },
-        itemStyle: { color: "#e4e8ec" },
+        label: { show: true, formatter: "×", color: palette.muted },
+        itemStyle: { color: palette.line },
       });
   }
   const heat = chart("heatmap", {
@@ -263,7 +288,7 @@ function render(r) {
       bottom: 0,
       calculable: false,
       inRange: {
-        color: ["#edf5fa", "#a2cee3", "#4d99c2", "#1c5c91", "#15364f"],
+        color: [palette.lightBlue, palette.blue, palette.deepBlue],
       },
       text: [`高 ${r.unit}`, "低"],
     },
@@ -302,20 +327,20 @@ function render(r) {
     yAxis: {
       type: "value",
       name: r.unit,
-      splitLine: { lineStyle: { color: "#e9eef3" } },
+      splitLine: { lineStyle: { color: palette.line } },
     },
     series: [
       {
         name: "日均值分布",
         type: "boxplot",
         data: r.stations.map((s) => s.box),
-        itemStyle: { color: "#d4e8ee", borderColor: "#277b8c" },
+        itemStyle: { color: palette.surface, borderColor: palette.blue },
       },
       {
         name: "离群观测（保留）",
         type: "scatter",
         data: outliers,
-        itemStyle: { color: "#ad6a2f" },
+        itemStyle: { color: palette.ink },
         symbolSize: 5,
       },
     ],
@@ -353,7 +378,7 @@ function renderAssociation(r) {
         type: "scatter",
         data: sc.points,
         symbolSize: 6,
-        itemStyle: { color: "#197b88", opacity: 0.4 },
+        itemStyle: { color: palette.blue, opacity: 0.4 },
       },
     ],
   });
@@ -382,15 +407,16 @@ function renderAssociation(r) {
       orient: "horizontal",
       left: "center",
       bottom: 0,
-      inRange: { color: ["#2166ac", "#f7f7f7", "#b35806"] },
+      inRange: { color: [palette.gray, palette.white, palette.midBlue] },
+      text: ["正相关（蓝）", "负相关（灰）"],
     },
     series: [
       {
         type: "heatmap",
         data: c.cells.map((x) => ({
           value: [x.x, x.y, x.rho, x.n],
-          label: { show: true, formatter: x.rho == null ? "—" : fmt(x.rho, 2) },
-          itemStyle: x.rho == null ? { color: "#e4e8ec" } : {},
+          label: { show: true, formatter: x.rho == null ? "—" : fmt(x.rho, 2), color: palette.ink },
+          itemStyle: x.rho == null ? { color: palette.line } : {},
         })),
         itemStyle: { borderColor: "white", borderWidth: 2 },
       },
