@@ -1,0 +1,283 @@
+{
+  "observed_at": "2026-12-07T09:39:31.847Z",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "viewport": {
+    "width": 960,
+    "height": 775
+  },
+  "request_records": [
+    {
+      "request": {
+        "question": "昌平PM2.5平均值",
+        "context": {
+          "metric": "PM2.5",
+          "start": "2016-01-01",
+          "end_exclusive": "2016-02-01",
+          "stations": [
+            "Aotizhongxin",
+            "Changping",
+            "Dingling",
+            "Dongsi",
+            "Guanyuan",
+            "Gucheng",
+            "Huairou",
+            "Nongzhanguan",
+            "Shunyi",
+            "Tiantan",
+            "Wanliu",
+            "Wanshouxigong"
+          ],
+          "min_valid_hours": 18,
+          "date_alignment": "intersection",
+          "weather": "WSPM",
+          "operation": "compare"
+        },
+        "use_current_range": false
+      },
+      "status": 400,
+      "code": "date_required"
+    },
+    {
+      "request": {
+        "question": "昌平PM2.5平均值",
+        "context": {
+          "metric": "PM2.5",
+          "start": "2016-01-01",
+          "end_exclusive": "2016-02-01",
+          "stations": [
+            "Aotizhongxin",
+            "Changping",
+            "Dingling",
+            "Dongsi",
+            "Guanyuan",
+            "Gucheng",
+            "Huairou",
+            "Nongzhanguan",
+            "Shunyi",
+            "Tiantan",
+            "Wanliu",
+            "Wanshouxigong"
+          ],
+          "min_valid_hours": 18,
+          "date_alignment": "intersection",
+          "weather": "WSPM",
+          "operation": "compare"
+        },
+        "use_current_range": true
+      },
+      "status": 200,
+      "plan": {
+        "metric": "PM2.5",
+        "stations": [
+          "Changping"
+        ],
+        "start": "2016-01-01",
+        "end_exclusive": "2016-02-01",
+        "min_valid_hours": 18,
+        "date_alignment": "intersection",
+        "weather": "WSPM",
+        "operation": "mean"
+      },
+      "summary": {
+        "total_hours": 744,
+        "valid_hours": 737,
+        "missing_or_invalid_hours": 7,
+        "included_hours": 737,
+        "excluded_valid_hours": 0,
+        "station_days": 31,
+        "dates": 31,
+        "mean": 54.50194289114345,
+        "hourly_weighted_mean": 54.26458616010855
+      },
+      "parser_mode": "API 模型：gpt-6.2-sol",
+      "evidence_id": "c10e4537b5ea9f53e5d8ea040ac571189ec09141aa5177395ad7fe6ca4b11cc9"
+    },
+    {
+      "request": {
+        "question": "昌平PM2.5平均值",
+        "context": {
+          "metric": "PM2.5",
+          "start": "2016-01-01",
+          "end_exclusive": "2016-02-01",
+          "stations": [
+            "Aotizhongxin",
+            "Changping",
+            "Dingling",
+            "Dongsi",
+            "Guanyuan",
+            "Gucheng",
+            "Huairou",
+            "Nongzhanguan",
+            "Shunyi",
+            "Tiantan",
+            "Wanliu",
+            "Wanshouxigong"
+          ],
+          "min_valid_hours": 18,
+          "date_alignment": "intersection",
+          "weather": "WSPM",
+          "operation": "compare"
+        },
+        "use_current_range": false
+      },
+      "status": 400,
+      "code": "date_required"
+    },
+    {
+      "request": {
+        "question": "昌平O3平均值",
+        "context": {
+          "metric": "PM2.5",
+          "start": "2016-01-01",
+          "end_exclusive": "2016-02-01",
+          "stations": [
+            "Aotizhongxin",
+            "Changping",
+            "Dingling",
+            "Dongsi",
+            "Guanyuan",
+            "Gucheng",
+            "Huairou",
+            "Nongzhanguan",
+            "Shunyi",
+            "Tiantan",
+            "Wanliu",
+            "Wanshouxigong"
+          ],
+          "min_valid_hours": 18,
+          "date_alignment": "intersection",
+          "weather": "WSPM",
+          "operation": "compare"
+        },
+        "use_current_range": false
+      },
+      "status": 400,
+      "code": "date_required"
+    },
+    {
+      "request": {
+        "question": "昌平O3平均值",
+        "context": {
+          "metric": "PM2.5",
+          "start": "2016-02-01",
+          "end_exclusive": "2016-03-01",
+          "stations": [
+            "Aotizhongxin",
+            "Changping",
+            "Dingling",
+            "Dongsi",
+            "Guanyuan",
+            "Gucheng",
+            "Huairou",
+            "Nongzhanguan",
+            "Shunyi",
+            "Tiantan",
+            "Wanliu",
+            "Wanshouxigong"
+          ],
+          "min_valid_hours": 18,
+          "date_alignment": "intersection",
+          "weather": "WSPM",
+          "operation": "compare"
+        },
+        "use_current_range": false
+      },
+      "status": 400,
+      "code": "date_required"
+    },
+    {
+      "request": {
+        "question": "2016年1月昌平PM2.5均值",
+        "context": {
+          "metric": "PM2.5",
+          "start": "2016-02-01",
+          "end_exclusive": "2016-03-01",
+          "stations": [
+            "Aotizhongxin",
+            "Changping",
+            "Dingling",
+            "Dongsi",
+            "Guanyuan",
+            "Gucheng",
+            "Huairou",
+            "Nongzhanguan",
+            "Shunyi",
+            "Tiantan",
+            "Wanliu",
+            "Wanshouxigong"
+          ],
+          "min_valid_hours": 18,
+          "date_alignment": "intersection",
+          "weather": "WSPM",
+          "operation": "compare"
+        },
+        "use_current_range": false
+      },
+      "status": 400
+    }
+  ],
+  "additional_service_failure": {
+    "question": "2016年1月昌平PM2.5均值",
+    "message": "模型服务未返回有效查询计划，请检查本机配置、服务状态及协议。服务凭证不会返回给浏览器。",
+    "previous_actions_hidden": true,
+    "date_choice_hidden": true,
+    "exception_class": "not recorded by UI; underlying cause not determined"
+  },
+  "checks": [
+    {
+      "name": "缺日期返回 date_required，未产生答案",
+      "passed": true
+    },
+    {
+      "name": "按钮显示已生效图表日期",
+      "passed": true
+    },
+    {
+      "name": "确认后真实 API 返回昌平一月均值，图表保持十二站范围",
+      "passed": true
+    },
+    {
+      "name": "编辑问题撤销旧确认",
+      "passed": true
+    },
+    {
+      "name": "更新图表撤销旧确认",
+      "passed": true
+    },
+    {
+      "name": "新选项显示二月闰日范围",
+      "passed": true
+    },
+    {
+      "name": "明确日期覆盖当前图表日期（额外真实模型请求）",
+      "passed": false,
+      "reason": "API service error; no accepted answer"
+    }
+  ],
+  "offline_explicit_date_check": {
+    "passed": true,
+    "answer": "2016-01-01 至 2016-02-01（结束日不含），1 个所选站点，PM2.5。纳入 31 个站点日均值，等权平均为 54.50 μg/m³。有效小时 737，其中纳入日均计算 737；各站比较值见结果表。\n解析方式：规则解析（未启用大模型）\n证据编号：c10e4537b5ea9f53",
+    "chart_scope": "2016-02-01 至 2016-02-29（含） · 12 个站点 · PM2.5 · ≥18 小时/日 · 共同有效日期",
+    "choice_hidden": true
+  },
+  "validation_id": "DATE-SCOPE-20261207-01",
+  "parser_sha256": "4f3d28c893a51c43d4a7e755c0540015b82e27435f7a38276befc8d5c650967d",
+  "ui_sha256": "f176ee860709c9fba373cb5f303978a0980e4b3df10875170e5cc90cafac7e46",
+  "screenshots": {
+    "paper/screenshots/date-required-egolite.png": "21421cfbb577914aedcfe90f0dd6e6d534d1ef376ffc639b8e5d281e36534ba0",
+    "paper/screenshots/date-confirmed-egolite.png": "2514d01e1497895d45c4c7053c18e342618508585d3a59ea5cbaa37730ec5a87"
+  },
+  "confirmed_mean_reference_check": {
+    "passed": true,
+    "reference": "model-evaluation-date-fix.json case 4 CSV reference (same station, dates, metric and aggregation; operation differs)",
+    "checks": {
+      "mean": true,
+      "station_days": true,
+      "dates": true,
+      "valid_hours": true,
+      "included_hours": true,
+      "hourly_weighted_mean": true,
+      "total_hours": true
+    }
+  }
+}

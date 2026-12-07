@@ -66,6 +66,23 @@ class HTTPTests(unittest.TestCase):
         self.assertIn('未启用大模型',r['parser_mode'])
         self.assertIn('证据',json.dumps({'证据':r['result']['evidence_id']},ensure_ascii=False))
 
+    def test_date_clarification_and_explicit_chart_range(self):
+        context=self.engine.validate({'start':'2016-02-01','end_exclusive':'2016-03-01'})
+        query={'question':'昌平PM2.5平均值','context':context}
+        with patch.dict(os.environ,{},clear=True),patch.object(self.engine,'analyze',wraps=self.engine.analyze) as analyze:
+            status,_,blob=self.request('/api/query',query)
+            self.assertEqual(status,400);r=json.loads(blob)
+            self.assertEqual(r['code'],'date_required')
+            self.assertEqual(r['current_range'],{'start':'2016-02-01','end_exclusive':'2016-03-01'})
+            analyze.assert_not_called()
+            status,_,blob=self.request('/api/query',dict(query,use_current_range=True))
+            self.assertEqual(status,200);r=json.loads(blob)
+            self.assertEqual(r['result']['plan']['start'],'2016-02-01')
+            self.assertEqual(r['result']['plan']['end_exclusive'],'2016-03-01')
+            self.assertEqual(r['result']['plan']['stations'],['Changping'])
+            self.assertEqual(analyze.call_count,1)
+            self.assertEqual(self.request('/api/query',dict(query,use_current_range='false'))[0],400)
+
     def test_local_model_adapter_with_mock(self):
         context=self.engine.validate({})
         plan=dict(context,stations=['Changping'])

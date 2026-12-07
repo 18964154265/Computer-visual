@@ -11,7 +11,7 @@ from urllib.parse import parse_qs, urlparse
 
 from .analytics import Engine, InputError
 from .data import DB, ROOT, FIELDS, POLLUTANTS, STATIONS, prepare
-from .query import explanation, parse_question
+from .query import DateClarification, explanation, parse_question
 from .config import load_env, parser_mode
 
 
@@ -92,7 +92,8 @@ def handler_for(engine):
                     self.send(200, engine.records(body.get('plan', {}), body.get('page', 0), body.get('limit', 100)))
                 elif path == '/api/query':
                     context = engine.validate(body.get('context', {}))
-                    plan, mode = parse_question(body.get('question'), context, engine)
+                    plan, mode = parse_question(body.get('question'), context, engine,
+                                                use_current_range=body.get('use_current_range', False))
                     result = engine.analyze(plan)
                     self.send(200, {'result': result, 'answer': explanation(result), 'parser_mode': mode})
                 elif path == '/api/replay':
@@ -103,6 +104,9 @@ def handler_for(engine):
                     self.send(200, {'consistent': fresh == previous, 'evidence_id': previous['evidence_id'], 'summary': fresh['summary']})
                 else:
                     self.send(404, {'error': '接口不存在。'})
+            except DateClarification as e:
+                self.send(400, {'error': str(e), 'code': 'date_required',
+                                'current_range': {k: context[k] for k in ('start', 'end_exclusive')}})
             except (ValueError, TypeError, KeyError) as e:
                 self.send(400, {'error': str(e) if isinstance(e, InputError) else '输入类型或 JSON 格式无效。'})
             except Exception as e:

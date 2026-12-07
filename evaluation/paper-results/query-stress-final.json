@@ -1,7 +1,7 @@
 {
   "date": "2026-12-07",
   "suite_sha256": "372eae7e3017b2ae4604302dfc76b1dbe6a5a390bcd8f73cb58415dea84d37b1",
-  "parser_sha256": "86c9f0bf721007fe685552a1415482093d6c93fc8dfddd8548ad1fa62dc74e3d",
+  "parser_sha256": "4f3d28c893a51c43d4a7e755c0540015b82e27435f7a38276befc8d5c650967d",
   "parser_revision": "working-tree",
   "context": {
     "metric": "PM2.5",
@@ -52,7 +52,7 @@
         "operation": "mean"
       },
       "passed": true,
-      "elapsed_ms": 1.957
+      "elapsed_ms": 2.033
     },
     {
       "question": "2016年2月29日奥体中心PM10平均值",
@@ -78,7 +78,7 @@
         "operation": "mean"
       },
       "passed": true,
-      "elapsed_ms": 0.092
+      "elapsed_ms": 0.119
     },
     {
       "question": "2016年12月31日天坛O3日均值",
@@ -104,7 +104,7 @@
         "operation": "mean"
       },
       "passed": true,
-      "elapsed_ms": 0.081
+      "elapsed_ms": 0.11
     },
     {
       "question": "比较2016年1月1日至2016年1月7日奥体中心和昌平PM2.5均值",
@@ -132,7 +132,7 @@
         "operation": "compare"
       },
       "passed": true,
-      "elapsed_ms": 0.189
+      "elapsed_ms": 0.243
     },
     {
       "question": "2016年1月最低PM2.5均值的站点排名",
@@ -166,7 +166,7 @@
         "operation": "rank_low"
       },
       "passed": true,
-      "elapsed_ms": 0.163
+      "elapsed_ms": 0.216
     },
     {
       "question": "2016-01-01至2016-01-07昌平O3平均值",
@@ -192,7 +192,7 @@
         "operation": "mean"
       },
       "passed": true,
-      "elapsed_ms": 0.084
+      "elapsed_ms": 0.113
     },
     {
       "question": "2016年2月奥体中心PM2.5与TEMP相关性",
@@ -219,7 +219,7 @@
         "operation": "correlation"
       },
       "passed": true,
-      "elapsed_ms": 0.083
+      "elapsed_ms": 0.111
     },
     {
       "question": "2016年2月东四臭氧均值",
@@ -245,7 +245,7 @@
         "operation": "mean"
       },
       "passed": true,
-      "elapsed_ms": 0.077
+      "elapsed_ms": 0.106
     },
     {
       "question": "2016年3月昌平二氧化氮平均值",
@@ -271,7 +271,7 @@
         "operation": "mean"
       },
       "passed": true,
-      "elapsed_ms": 0.075
+      "elapsed_ms": 0.104
     },
     {
       "question": "2016年昌平SO2均值",
@@ -297,7 +297,7 @@
         "operation": "mean"
       },
       "passed": true,
-      "elapsed_ms": 0.073
+      "elapsed_ms": 0.099
     },
     {
       "question": "2017年2月28日天坛CO均值",
@@ -323,7 +323,7 @@
         "operation": "mean"
       },
       "passed": true,
-      "elapsed_ms": 0.075
+      "elapsed_ms": 0.098
     },
     {
       "question": "当前范围PM2.5与降水的相关性",
@@ -358,91 +358,91 @@
         "operation": "correlation"
       },
       "passed": true,
-      "elapsed_ms": 0.103
+      "elapsed_ms": 0.358
     },
     {
       "question": "2016年1月海淀和昌平PM2.5均值比较",
       "expected_error": true,
       "error": "未识别的站点、条件或操作：海淀。请使用明确站点及均值、比较、排名或相关查询。",
       "passed": true,
-      "elapsed_ms": 0.075
+      "elapsed_ms": 0.101
     },
     {
       "question": "2016年1月Mars PM2.5均值",
       "expected_error": true,
       "error": "未识别的站点、条件或操作：Mars。请使用明确站点及均值、比较、排名或相关查询。",
       "passed": true,
-      "elapsed_ms": 0.073
+      "elapsed_ms": 0.097
     },
     {
       "question": "2016年1月昌平和广州站PM2.5均值比较",
       "expected_error": true,
       "error": "未识别的站点、条件或操作：广州。请使用明确站点及均值、比较、排名或相关查询。",
       "passed": true,
-      "elapsed_ms": 0.072
+      "elapsed_ms": 0.096
     },
     {
       "question": "2016年2月30日昌平PM2.5均值",
       "expected_error": true,
       "error": "日期无效，请检查年月日。",
       "passed": true,
-      "elapsed_ms": 0.007
+      "elapsed_ms": 0.01
     },
     {
       "question": "2016-01-01、2016-01-03、2016-01-05昌平PM2.5均值",
       "expected_error": true,
       "error": "请使用一个完整日期或一对连续起止日期，不要混合日期粒度。",
       "passed": true,
-      "elapsed_ms": 0.007
+      "elapsed_ms": 0.01
     },
     {
       "question": "2016年1月至2016年2月昌平PM2.5均值",
       "expected_error": true,
       "error": "跨月份范围请改用完整的起止日期。",
       "passed": true,
-      "elapsed_ms": 0.007
+      "elapsed_ms": 0.009
     },
     {
       "question": "2016-01-07至2016-01-01昌平PM2.5均值",
       "expected_error": true,
       "error": "日期必须在 2013-03-01 至 2017-02-28 内，结束日期不包含在范围中。",
       "passed": true,
-      "elapsed_ms": 0.077
+      "elapsed_ms": 0.103
     },
     {
       "question": "2016年1月昌平PM2.5最大值",
       "expected_error": true,
       "error": "未识别的站点、条件或操作：最大值。请使用明确站点及均值、比较、排名或相关查询。",
       "passed": true,
-      "elapsed_ms": 0.068
+      "elapsed_ms": 0.093
     },
     {
       "question": "2016年1月昌平PM2.5和PM10均值",
       "expected_error": true,
       "error": "一次请选择一种污染物。",
       "passed": true,
-      "elapsed_ms": 0.003
+      "elapsed_ms": 0.004
     },
     {
       "question": "2018年1月昌平PM2.5均值",
       "expected_error": true,
       "error": "日期必须在 2013-03-01 至 2017-02-28 内，结束日期不包含在范围中。",
       "passed": true,
-      "elapsed_ms": 0.071
+      "elapsed_ms": 0.096
     },
     {
       "question": "为什么2016年昌平PM2.5下降",
       "expected_error": true,
       "error": "当前数据支持描述性比较与相关分析。因果问题需要额外证据，请改为可查询的比较问题。",
       "passed": true,
-      "elapsed_ms": 0.001
+      "elapsed_ms": 0.002
     },
     {
       "question": "预测明天昌平PM2.5均值",
       "expected_error": true,
       "error": "这是 2013—2017 年历史数据，请明确历史日期范围。",
       "passed": true,
-      "elapsed_ms": 0.001
+      "elapsed_ms": 0.002
     }
   ],
   "passed": 24,

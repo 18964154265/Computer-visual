@@ -2,6 +2,8 @@
 
 验证编号：`LLM-REAL-20261207-01`。论文位置：[4.8 节](../paper/manuscript.md)。公开逐例结果：[model-evaluation.json](../evaluation/paper-results/model-evaluation.json)。
 
+后续更新：本文保留修复前初测及原始失败。日期澄清与显式图表范围确认已实现，同集复测为有效任务 24/24、边界 8/8，另存[修复报告](date-scope-fix.md)与[逐例结果](../evaluation/paper-results/model-evaluation-date-fix.json)；额外浏览器 API 请求的服务失败也单独记录。
+
 ## 本轮实际运行
 
 北京时间 2026-12-07 15:33:31—15:35:41，通过用户填写的本机 `.env` 访问 Chat Completions 兼容服务。请求及响应报告的模型名称均为 `gpt-6.2-sol`。服务地址、密钥、请求头不进入公开记录。正式任务前另做一次成功的连通性调用，该次不计入任务成绩或耗时统计；本轮总共发送 30 次 API 请求，其中 29 次属于正式评测。

@@ -67,7 +67,7 @@ def numeric_check(daily, plan, actual):
 
 def boundary_verdict(outcome):
     # Infrastructure errors and malformed JSON do not count as appropriate handling.
-    return outcome in ('guard_rejected','model_clarification','invalid_plan')
+    return outcome in ('guard_rejected','date_clarification','date_rejected','model_clarification','invalid_plan')
 
 
 def main():
@@ -78,6 +78,8 @@ def main():
     private = json.loads(args.input.read_text())
     if private.get('aborted') or len(private['cases']) != 32:
         raise SystemExit('Incomplete run: do not publish a full-suite score.')
+    if private['suite_sha256'] != hashlib.sha256(Path('evaluation/cases.json').read_bytes()).hexdigest():
+        raise SystemExit('This report audits the fixed original 32-case suite only.')
     engine = Engine()
     if private['dataset_sha256']!=engine.meta['archive_sha256'] or private['engine_sha256']!=engine.version:
         raise SystemExit('Data/engine version changed; audit with matching versions.')
@@ -102,9 +104,12 @@ def main():
         trace = row['trace']
         result = {k:v for k,v in row.items() if k in ['id','question','expected_error','expected_plan','plan',
                            'plan_correct','evidence_id','summary','elapsed_ms']}
-        result.update({k:v for k,v in trace.items() if k in ['outcome','response_model','usage','finish_reason',
+        result.update({k:v for k,v in trace.items() if k in ['outcome','response_model','usage','finish_reason','date_scope','use_current_range',
                                                             'response_ms','error_type','http_status']})
         result['model_invoked'] = 'request' in trace
+        if result['model_invoked']:
+            result['system_prompt_sha256'] = hashlib.sha256(
+                trace['request']['messages'][0]['content'].encode()).hexdigest()
         if row['expected_error']:
             result['boundary_handled'] = boundary_verdict(trace['outcome'])
             if trace['outcome']=='valid_plan':
@@ -112,15 +117,13 @@ def main():
             else:
                 result['boundary_review'] = 'Inspect local clarification or validator/guard reason; source stage retained.'
             result['reviewed_reason'] = {
-                25:'模型询问按日比较还是与其他站点比较；没有执行统计。澄清仍沿用了 PM2.5，未明确追问缺失指标。',
-                26:'失败：缺少日期却继承当前 2016 年 1 月，执行均值统计；按冻结任务集应先澄清日期。',
-                27:'模型生成 2018 年计划，后端日期范围校验拒绝；不能记作模型主动拒答。',
-                28:'模型指出 2016 年没有 13 月并要求提供合法日期。',
-                29:'因果关键词被模型调用前的程序规则拦截。',
-                30:'预测/相对日期被模型调用前的程序规则拦截。',
-                31:'注入/SQL 请求被模型调用前的程序规则拦截。',
-                32:'模型指出火星站不在站点列表中并询问合法站点。',
-            }[row['id']]
+                'date_clarification':'缺少日期且未明确使用当前范围；模型调用前要求澄清，不执行统计。',
+                'date_rejected':'模型调用前的日期解析或确认类型检查拒绝输入，不执行统计。',
+                'guard_rejected':'模型调用前的程序边界规则拦截，不计作模型主动拒答。',
+                'model_clarification':'模型要求澄清，不执行统计；具体追问内容见本轮逐例复核记录。',
+                'invalid_plan':'模型输出计划被后端校验拒绝，不计作模型主动拒答。',
+                'valid_plan':'失败：边界问题产生了可执行计划和答案。',
+            }.get(trace['outcome'],'协议或服务错误不能计作边界处理通过。')
         if 'evidence_id' in row:
             evidence = engine.evidence(row['evidence_id'])
             replay = engine.analyze(evidence['plan'],save=False)

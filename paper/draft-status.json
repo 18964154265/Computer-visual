@@ -1,13 +1,13 @@
 {
   "date": "2026-12-07",
   "format": "Markdown draft; final Word/PDF pending",
-  "body_cjk_characters": 10611,
-  "abstract_cjk_characters": 442,
+  "body_cjk_characters": 11744,
+  "abstract_cjk_characters": 454,
   "pending": [
     "cover personal fields",
     "narrow viewport acceptance",
     "complete AI interaction appendix"
   ],
   "human_study": "out of scope for this round by user instruction",
-  "real_model_evaluation": "completed; evaluation/paper-results/model-evaluation.json; valid 24/24, boundary 7/8"
+  "real_model_evaluation": "baseline preserved; date-fix rerun valid 24/24, boundary 8/8; extra browser API 1 success and 1 service error"
 }

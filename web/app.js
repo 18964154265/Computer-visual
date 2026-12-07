@@ -3,6 +3,8 @@ const $ = (id) => document.getElementById(id);
 let metadata,
   current,
   pendingAnswer,
+  pendingDateChoice,
+  questionGeneration = 0,
   evidenceResult,
   recordPlan,
   page = 0,
@@ -43,7 +45,12 @@ async function api(path, data) {
         },
   );
   const result = await response.json();
-  if (!response.ok) throw new Error(result.error || "请求失败");
+  if (!response.ok) {
+    const error = new Error(result.error || "请求失败");
+    error.code = result.code;
+    error.currentRange = result.current_range;
+    throw error;
+  }
   return result;
 }
 function status(text, error = false) {
@@ -115,6 +122,7 @@ function chart(id, options) {
   return charts[id];
 }
 async function analyze(p) {
+  invalidateQuestion();
   const ticket = ++generation;
   status("正在计算真实观测…");
   $("apply").disabled = true;
@@ -521,22 +529,47 @@ $("json").onclick = () => {
 document.querySelectorAll(".examples button").forEach(
   (b) =>
     (b.onclick = () => {
+      invalidateQuestion();
       $("question").value = b.textContent;
       $("question").focus();
     }),
 );
-$("question-form").onsubmit = async (e) => {
-  e.preventDefault();
-  if (!current) return;
+function clearDateChoice() {
+  pendingDateChoice = null;
+  $("date-choice").hidden = true;
+}
+function invalidateQuestion() {
+  ++questionGeneration;
+  clearDateChoice();
+  pendingAnswer = null;
+  $("answer-actions").hidden = true;
+  $("ask").disabled = false;
+}
+$("question").addEventListener("input", invalidateQuestion);
+async function submitQuestion(useCurrentRange = false, confirmed = null) {
+  if (!current || $("apply").disabled) return;
+  if (useCurrentRange && (!confirmed ||
+      confirmed.ticket !== questionGeneration ||
+      confirmed.question !== $("question").value ||
+      JSON.stringify(confirmed.context) !== JSON.stringify(current.plan))) {
+    invalidateQuestion();
+    return;
+  }
+  const question = $("question").value;
+  const context = JSON.parse(JSON.stringify(current.plan));
+  const ticket = ++questionGeneration;
+  clearDateChoice();
   $("ask").disabled = true;
   $("answer").textContent = "正在解析问题并核算…";
   $("answer-actions").hidden = true;
   pendingAnswer = null;
   try {
     const r = await api("/api/query", {
-      question: $("question").value,
-      context: current.plan,
+      question,
+      context,
+      use_current_range: useCurrentRange,
     });
+    if (ticket !== questionGeneration) return;
     pendingAnswer = r.result;
     $("answer").textContent =
       r.answer +
@@ -546,10 +579,26 @@ $("question-form").onsubmit = async (e) => {
       r.result.evidence_id.slice(0, 16);
     $("answer-actions").hidden = false;
   } catch (x) {
+    if (ticket !== questionGeneration) return;
     $("answer").textContent = x.message;
+    if (x.code === "date_required" && x.currentRange?.start === context.start &&
+        x.currentRange?.end_exclusive === context.end_exclusive) {
+      pendingDateChoice = { ticket, question, context };
+      $("use-current-range").textContent =
+        `使用当前图表范围：${context.start} 至 ${shiftDay(context.end_exclusive, -1)}（含）`;
+      $("date-choice").hidden = false;
+    }
   } finally {
-    $("ask").disabled = false;
+    if (ticket === questionGeneration) $("ask").disabled = false;
   }
+}
+$("question-form").onsubmit = async (e) => {
+  e.preventDefault();
+  await submitQuestion();
+};
+$("use-current-range").onclick = () => {
+  const confirmed = pendingDateChoice;
+  if (confirmed) submitQuestion(true, confirmed);
 };
 $("apply-answer").onclick = () => {
   if (pendingAnswer) {

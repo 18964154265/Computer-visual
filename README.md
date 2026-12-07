@@ -11,9 +11,10 @@
 - 日期框选联动、热力单元格下钻、点选原始小时记录与分页。
 - 有限中文规则查询：均值、站点比较、升降序排名、气象相关。
 - 独立的问答范围、显式应用到图表、证据 JSON、日均 CSV、同版本重新计算。
+- 缺日期时先澄清；可显式选择带具体日期的“使用当前图表范围”，问题或图表变化后撤销旧确认。
 - 可选本地 Ollama 查询计划适配器；默认规则模式，界面显示实际解析方式。
 
-2026-12-07 已补齐写作前实验：32 个原规则回归案例、24 个扩展诊断案例、36 组 CSV 独立聚合核对、150 个 SciPy 相关系数核对及 11 项 DOM/渲染检查通过。[写作前核查与实验结果](docs/pre-paper-audit.md)；[12 月 5 日初版验证记录](docs/local-test-report.md)。已用 Egolite 完成 16 项真实浏览器检查并保存截图，见 [浏览器报告](docs/browser-validation.md)。真实模型评测已完成：24/24 有效任务计划与数值正确，边界处理 7/8，保留缺日期误执行案例，见 [模型评测](docs/model-evaluation.md)。窄屏待补；真人使用实验本轮不开展。
+2026-12-07 已补齐写作前实验：32 个原规则回归案例、24 个扩展诊断案例、36 组 CSV 独立聚合核对、150 个 SciPy 相关系数核对及 17 项 DOM/渲染检查通过。[写作前核查与实验结果](docs/pre-paper-audit.md)；[12 月 5 日初版验证记录](docs/local-test-report.md)。已用 Egolite 完成原 16 项真实浏览器检查及日期澄清补充验收，见 [浏览器报告](docs/browser-validation.md)和[修复报告](docs/date-scope-fix.md)。真实模型初测有效任务 24/24、边界 7/8；日期澄清修复后同集复测有效任务仍为 24/24、边界 8/8，原失败与两份结果并存。窄屏待补；真人使用实验本轮不开展。
 
 ## 论文初稿与模型配置
 
@@ -35,9 +36,9 @@ python3 -m src.server
 python3 -m evaluation.model_evaluation --api
 ```
 
-真实 API 评测原始记录默认保存在本地被忽略的 `data/evidence/`。本轮已实际调用服务报告为 `gpt-6.2-sol` 的模型，正式评测 29 次调用（另 3 项由前置规则拦截），此前还有 1 次连通性调用。公开去敏结果见 [model-evaluation.json](evaluation/paper-results/model-evaluation.json)，独立参考和重跑复核无需再次调用 API。离线 UI 验收可用 `python3 -m src.server --no-env` 跳过加载配置文件。
+真实 API 评测原始记录默认保存在本地被忽略的 `data/evidence/`。服务报告模型名称为 `gpt-6.2-sol`；初测正式调用 29 次，此前有 1 次连通性调用；日期修复同集复测调用 27 次，另有 2 次浏览器 API 请求，其中 1 次成功、1 次服务失败。初测见 [model-evaluation.json](evaluation/paper-results/model-evaluation.json)，修复复测见 [model-evaluation-date-fix.json](evaluation/paper-results/model-evaluation-date-fix.json)。独立参考和重跑复核无需再次调用 API。离线 UI 验收可用 `python3 -m src.server --no-env` 跳过加载配置文件。
 
-本轮新增错误阶段与凭证隔离检查后，34 项 Python 测试全部通过且无跳过，记录见 [unit-results.json](evaluation/unit-results.json)。验证编号：`LLM-REAL-20261207-01`。
+日期澄清修复后 41 项 Python 测试全部通过且无跳过，记录见 [unit-results.json](evaluation/unit-results.json)。当前验证编号：`DATE-SCOPE-20261207-01`；原模型初测编号为 `LLM-REAL-20261207-01`。
 
 ## 本地启动
 
@@ -96,7 +97,7 @@ Python 测试在独立临时目录保存证据，HTTP 测试自动使用空闲�
 2016-01-01至2016-01-07昌平O3平均值
 ```
 
-规则入口覆盖这里说明的句式；缺少日期/污染物时提示补充，日期范围外、预测和因果问题返回说明。问答结果不会自动覆盖图表，点击“应用到图表”后才同步。可以下载证据或根据快照重跑统计。
+规则入口覆盖这里说明的句式；缺少日期/污染物时提示补充，日期范围外、预测和因果问题返回说明。规则与模型模式均在缺日期时先停止查询，用户可补充日期，或点击显示实际日期的“使用当前图表范围”。明确日期优先，非法日期不会退回默认范围；问题或图表变化后旧确认失效。问答结果不会自动覆盖图表，点击“应用到图表”后才同步。可以下载证据或根据快照重跑统计。[实现与复测](docs/date-scope-fix.md)保留一次额外浏览器 API 服务失败，未将其计作成功。
 
 如本机已经安装 Ollama 并准备好模型，可按 [Ollama 官方接口说明](https://docs.ollama.com/api/chat)启动服务，然后设置已有模型名：
 

@@ -18,7 +18,11 @@ const w = dom.window,
   doc = w.document;
 w.addEventListener("error", (e) => errors.push(e.message));
 w.addEventListener("unhandledrejection", (e) => errors.push(String(e.reason)));
-w.fetch = (path, options) => fetch(new URL(path, base), options);
+const queryRequests = [];
+w.fetch = (path, options) => {
+  if (path === "/api/query") queryRequests.push(JSON.parse(options.body));
+  return fetch(new URL(path, base), options);
+};
 Object.defineProperty(w.HTMLElement.prototype, "clientWidth", {
   get() {
     return this.id === "overview" ? 1100 : 1000;
@@ -129,6 +133,82 @@ await until(
   "apply answer",
 );
 passed.push("显式应用问答计划到图表");
+const setQuestion = (text) => {
+  $("question").value = text;
+  $("question").dispatchEvent(new w.Event("input", { bubbles: true }));
+};
+setQuestion("昌平PM2.5平均值");
+submit("question-form");
+await until(() => !$("ask").disabled && !$("date-choice").hidden, "missing date clarification");
+assert.match($("answer").textContent, /请指定日期范围/);
+assert.equal($("answer-actions").hidden, true);
+assert.match($("use-current-range").textContent, /2016-01-01 至 2016-01-31/);
+assert.equal(queryRequests.at(-1).use_current_range, false);
+passed.push("缺日期时停止查询，显示澄清与当前图表日期选项");
+$("use-current-range").click();
+await until(() => !$("ask").disabled && !$("answer-actions").hidden, "confirm chart range");
+assert.equal(queryRequests.at(-1).use_current_range, true);
+assert.equal(queryRequests.at(-1).question, "昌平PM2.5平均值");
+assert.match($("answer").textContent, /2016-01-01 至 2016-02-01/);
+assert.match($("answer").textContent, /1 个所选站点/);
+assert.match($("scope").textContent, /2 个站点/);
+assert.equal($("date-choice").hidden, true);
+passed.push("点击确认后使用所示日期，保留原问题与独立问答范围");
+submit("question-form");
+await until(() => !$("date-choice").hidden, "date choice again");
+setQuestion("昌平O3平均值");
+assert.equal($("date-choice").hidden, true);
+let queryCount = queryRequests.length;
+$("use-current-range").click();
+assert.equal(queryRequests.length, queryCount);
+passed.push("编辑问题立即撤销旧日期确认，旧按钮不能发起查询");
+submit("question-form");
+await until(() => !$("date-choice").hidden, "old chart date choice");
+$("start").value = "2016-02-01";
+$("end").value = "2016-02-29";
+assert.match($("use-current-range").textContent, /2016-01-31/); // draft filters are not applied
+submit("filters");
+await until(() => $("scope").textContent.startsWith("2016-02-01") && !$("apply").disabled, "new chart date");
+assert.equal($("date-choice").hidden, true);
+queryCount = queryRequests.length;
+$("use-current-range").click();
+assert.equal(queryRequests.length, queryCount);
+submit("question-form");
+await until(() => !$("date-choice").hidden, "new date choice");
+assert.match($("use-current-range").textContent, /2016-02-01 至 2016-02-29/);
+$("use-current-range").click();
+await until(() => !$("ask").disabled && !$("answer-actions").hidden, "new date confirmation");
+assert.equal(queryRequests.at(-1).context.end_exclusive, "2016-03-01");
+assert.match($("answer").textContent, /2016-02-01 至 2016-03-01/);
+passed.push("图表更新撤销旧确认，新确认使用已生效范围并正确包含闰日");
+setQuestion("2016年1月昌平PM2.5均值");
+submit("question-form");
+await until(() => !$("ask").disabled && !$("answer-actions").hidden, "explicit date on different chart");
+assert.match($("answer").textContent, /2016-01-01 至 2016-02-01/);
+assert.equal($("date-choice").hidden, true);
+assert.match($("scope").textContent, /^2016-02-01/);
+passed.push("明确日期优先于图表日期，不显示多余确认选项");
+const liveFetch = w.fetch;
+let releaseLate, delayedStarted = false;
+w.fetch = async (path, options) => {
+  const response = await liveFetch(path, options);
+  if (path === "/api/query") {
+    delayedStarted = true;
+    await new Promise((resolve) => { releaseLate = resolve; });
+  }
+  return response;
+};
+setQuestion("昌平PM2.5平均值");
+submit("question-form");
+await until(() => delayedStarted, "hold old clarification response");
+setQuestion("2016年1月昌平O3均值");
+releaseLate();
+w.fetch = liveFetch;
+await until(() => !$("ask").disabled, "discard stale response");
+await new Promise((resolve) => setTimeout(resolve, 50));
+assert.equal($("date-choice").hidden, true);
+assert.equal($("answer-actions").hidden, true);
+passed.push("迟到的旧澄清响应不会重新显示已撤销的日期选项");
 $("question").value = "预测明天PM2.5";
 submit("question-form");
 await until(() => !$("ask").disabled, "unsupported query");

@@ -12,6 +12,13 @@ import urllib.request
 from .analytics import InputError
 from .data import FIELDS, POLLUTANTS, STATIONS
 
+DATE_PATTERN = r'\d{4}-\d{2}-\d{2}|\d{4}年\s*\d{1,2}月\s*\d{1,2}日'
+
+
+def requests_current_range(text):
+    return (bool(re.search('当前范围|当前筛选|当前图表范围', text)) and
+            not re.search(r'(不要|不想|不|别|勿)[^，。；;]{0,12}(当前范围|当前筛选|当前图表范围)', text))
+
 
 def guard(text):
     if not isinstance(text, str) or not 1 <= len(text.strip()) <= 1000:
@@ -24,21 +31,17 @@ def guard(text):
         raise InputError('只支持白名单统计查询。')
 
 
-def parse_rule(text, context):
-    guard(text)
-    p = dict(context)
-    up = text.upper()
-    metrics = [m for m in POLLUTANTS if m in up]
-    aliases = {'细颗粒物': 'PM2.5', '臭氧': 'O3', '二氧化硫': 'SO2', '二氧化氮': 'NO2', '一氧化碳': 'CO'}
-    metrics += [v for k, v in aliases.items() if k in text]
-    if not metrics and not re.search('当前范围|当前筛选', text):
-        raise InputError('请明确污染物，例如 PM2.5。')
-    if len(set(metrics)) > 1:
-        raise InputError('一次请选择一种污染物。')
-    p['metric'] = metrics[0] if metrics else p['metric']
+class DateClarification(InputError):
+    """The question needs a date or explicit consent to the chart range."""
+
+
+def date_scope(text, context, use_current_range=False):
+    if type(use_current_range) is not bool:
+        raise InputError("use_current_range must be a boolean.")
+    p = {}
     # A full day must be parsed before a year-month, otherwise a day query
     # silently expands to an entire month. Unsupported date forms are clarified.
-    date_pattern = r'\d{4}-\d{2}-\d{2}|\d{4}年\s*\d{1,2}月\s*\d{1,2}日'
+    date_pattern = DATE_PATTERN
     full_dates = list(re.finditer(date_pattern, text))
     remainder = re.sub(date_pattern, '', text)
     months = list(re.finditer(r'(\d{4})年\s*(\d{1,2})月', remainder))
@@ -69,12 +72,29 @@ def parse_rule(text, context):
                 raise InputError('跨年份范围请改用完整的起止日期。')
             y = int(years[0])
             p['start'], p['end_exclusive'] = date(y, 1, 1).isoformat(), date(y+1, 1, 1).isoformat()
-        elif not re.search('当前范围|当前筛选', text):
-            raise InputError('请提供日期，如“2016年1月”，或写“当前范围”。')
+        elif not (use_current_range or requests_current_range(text)):
+            raise DateClarification('请指定日期范围，如“2016年1月”，或选择“使用当前图表范围”。')
     except InputError:
         raise
-    except ValueError:
+    except (ValueError, OverflowError):
         raise InputError('日期无效，请检查年月日。')
+    return {k: p.get(k, context[k]) for k in ("start", "end_exclusive")}
+
+
+def parse_rule(text, context, use_current_range=False):
+    guard(text)
+    p = dict(context)
+    up = text.upper()
+    metrics = [m for m in POLLUTANTS if m in up]
+    aliases = {'细颗粒物': 'PM2.5', '臭氧': 'O3', '二氧化硫': 'SO2', '二氧化氮': 'NO2', '一氧化碳': 'CO'}
+    metrics += [v for k, v in aliases.items() if k in text]
+    if not metrics and not requests_current_range(text):
+        raise InputError('请明确污染物，例如 PM2.5。')
+    if len(set(metrics)) > 1:
+        raise InputError('一次请选择一种污染物。')
+    p['metric'] = metrics[0] if metrics else p['metric']
+    p.update(date_scope(text, context, use_current_range))
+    date_pattern = DATE_PATTERN
     matched = [s for s, label in STATIONS.items() if s.lower() in text.lower() or label in text]
     if matched:
         p['stations'] = matched
@@ -88,7 +108,7 @@ def parse_rule(text, context):
         residual = re.sub(re.escape(station_token), '', residual, flags=re.I)
     tokens = (list(STATIONS) + list(STATIONS.values()) + POLLUTANTS + list(aliases) +
               ['WSPM', 'TEMP', 'PRES', 'DEWP', 'RAIN', '风速', '温度', '气压', '露点', '降水',
-               '当前范围', '当前筛选', '平均值', '日均值', '均值', '平均', '日均', '比较', '对比', '差异',
+               '当前图表范围', '当前范围', '当前筛选', '平均值', '日均值', '均值', '平均', '日均', '比较', '对比', '差异',
                '最高', '最低', '排名', '排序', '相关系数', '相关性', '相关', '关联', '监测站点', '监测站',
                '站点', '站', '全部', '所有', '各个', '各', '浓度', '数据', '查看', '计算', '请',
                '是多少', '多少', '哪个', '哪些', '与', '和', '的', '在', '至', '到'])
@@ -114,22 +134,33 @@ def open_local(request, timeout):
     return urllib.request.build_opener(urllib.request.ProxyHandler({})).open(request, timeout=timeout)
 
 
-def parse_question(text, context, engine, trace=None):
+def parse_question(text, context, engine, trace=None, use_current_range=False):
     trace = trace if trace is not None else {}
     try:
         guard(text)
     except InputError:
         trace['outcome'] = 'guard_rejected'
         raise
+    try:
+        dates = date_scope(text, context, use_current_range)
+    except DateClarification:
+        trace['outcome'] = 'date_clarification'
+        raise
+    except InputError:
+        trace['outcome'] = 'date_rejected'
+        raise
+    trace['date_scope'] = dates
+    trace['use_current_range'] = use_current_range
     trace.update(question=text, parser_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     from .config import api_config
     config = api_config()
     model = config['LLM_MODEL'] if config else os.getenv('OLLAMA_MODEL', '').strip()
     if not model:
-        return engine.validate(parse_rule(text, context)), '规则解析（未启用大模型）'
+        return engine.validate(parse_rule(text, context, use_current_range)), '规则解析（未启用大模型）'
     # The local service receives only the question, field dictionary and current plan.
     prompt = ('只输出 JSON 对象 {"plan": {...}} 或 {"clarification": "澄清问题"}。'
               '这是历史空气质量查询，禁止代码和SQL。保留当前口径；显式日期范围的末日包含在内，转换为 end_exclusive。'
+              f'已确认日期必须严格使用 {json.dumps(dates)}，不得自行补全或更改。'
               '合法字段: metric,stations,start,end_exclusive,min_valid_hours,date_alignment,weather,operation。'
               'operation: mean/compare/rank/rank_low/correlation; date_alignment: intersection/available。'
               f'污染物 {POLLUTANTS}; 关联字段 {list(FIELDS)}; 站点 {STATIONS}。'
@@ -166,6 +197,8 @@ def parse_question(text, context, engine, trace=None):
         if not isinstance(answer.get('plan'), dict) or set(context) - set(answer['plan']):
             raise InputError('模型返回的计划不完整，请补全范围、站点、指标及统计口径。')
         plan = engine.validate(answer['plan'])
+        if any(plan[k] != value for k, value in dates.items()):
+            raise InputError('模型日期与已指定或确认的日期范围不一致，请重新提问。')
         trace['validated_plan'] = plan
         trace['outcome'] = 'valid_plan'
         return plan, ('API 模型：' if config else '本地 Ollama：') + model
