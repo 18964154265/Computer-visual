@@ -2,6 +2,8 @@
 
 《数据可视化与智能交互》课程项目。仓库：<https://github.com/18964154265/Computer-visual>。
 
+**在线演示：[computer-visual.vercel.app](https://computer-visual.vercel.app/)**（2026-12-09 发布；公开规则模式，无需登录）。[公网验证记录](evaluation/production-validation.json)。
+
 ## 当前实现
 
 已完成可本地运行的原型，读取北京 12 个站点的 420,768 条真实小时记录，提供：
@@ -44,7 +46,7 @@ python3 -m evaluation.model_evaluation --api
 
 ## 本地启动
 
-Vercel 部署适配已加入，配置与公开规则模式说明见[部署文档](docs/deployment.md)。当前发布状态以该文档为准；本机 `.env` 不上传，真实模型实验与公开演示分别记录。
+Vercel 已发布，配置与公开规则模式说明见[部署文档](docs/deployment.md)。10 项匿名公网检查及 Egolite 实际查询/重跑通过；本机 `.env` 不上传，真实模型实验与公开演示分别记录。
 
 本次环境：macOS、Python 3.9.6、Node.js 26.7.0、npm 12.0.2。Python 服务和数据处理均使用标准库。前端图表依赖 Apache ECharts 6.0.0；开发测试依赖 JSDOM 31.0.1，版本锁定在 `package-lock.json`。JSDOM 需要 Node 22.22.2+、24.15+ 或 26+ 中符合其 engines 声明的版本。
 

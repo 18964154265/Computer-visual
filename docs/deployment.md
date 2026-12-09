@@ -1,6 +1,8 @@
 # Vercel 部署
 
-当前状态：已添加部署入口与构建配置，47 项 Python 测试、无状态模式下 17 项 DOM/渲染检查及隔离生产构建通过；线上发布待 Vercel 账号登录和实际平台构建验证。源仓库继续使用 [Computer-visual](https://github.com/18964154265/Computer-visual)。
+当前状态：2026-12-09 已发布到 Vercel Production，公开地址为 **[https://computer-visual.vercel.app/](https://computer-visual.vercel.app/)**。首次发布源码版本为 `9d2417a37b444c9679a255c0661ad6d210df9ae0`，源仓库继续使用 [Computer-visual](https://github.com/18964154265/Computer-visual)。
+
+验证编号：`VERCEL-LIVE-20261209-01`。10 项匿名公网检查通过，Egolite 中实际操作日期澄清、确认查询、证据面板和重跑也通过，见[线上验证记录](../evaluation/production-validation.json)。另有发布前 47 项 Python 测试、无状态模式下 17 项 DOM/渲染检查及隔离生产构建记录。
 
 ## 部署方式
 
@@ -32,6 +34,6 @@ python3 -m unittest discover -s tests -v
 
 本机服务仍使用 `python3 -m src.server`。需要本地模拟无状态函数时，可用 `ThreadingHTTPServer` 加载 `api.index.handler`；它使用公开规则模式，与线上入口一致。
 
-检查应覆盖外部 Host 与同源限制、不调用模型、不写证据文件、跨实例重跑、修改结果指纹/版本/计划时的拒绝或不一致、跨实例 CSV 导出、日期澄清和路由重写。公开地址、实际构建与线上检查完成后再补充。
+本地检查覆盖外部 Host 与同源限制、不调用模型、不写证据文件、跨实例重跑、修改结果指纹/版本/计划时的拒绝或不一致、跨实例 CSV 导出、日期澄清和路由重写。线上检查已确认首页/元数据匿名访问、完整数据范围、日期澄清与确认、证据重跑及篡改检测、CSV 导出、来源行号分页，以及完整四年查询与本地计算在 10⁻⁹ 容差内一致。`/data-manifest.json` 公开标识实际构建的数据与代码版本。
 
-本地准备记录见 [deployment-results.json](../evaluation/deployment-results.json)：隔离目录仅复制部署源码与锁文件，不复制 `.env`、原始数据或现有数据库，实际下载官方归档并从零构建成功。六污染物在完整四年、16 小时门槛、各站可用日期下的完整 JSON 响应约 3.13—3.16 MB，低于当前普通函数响应上限；具体字节数保留在验证记录中。该记录验证部署准备，不替代平台发布与公网检查。
+本地准备记录见 [deployment-results.json](../evaluation/deployment-results.json)：隔离目录仅复制部署源码与锁文件，不复制 `.env`、原始数据或现有数据库，实际下载官方归档并从零构建成功。六污染物在完整四年、16 小时门槛、各站可用日期下的完整 JSON 响应约 3.13—3.16 MB，低于当前普通函数响应上限；具体字节数保留在验证记录中。该文件保留发布前准备状态，实际发布及公网结果另见 `production-validation.json`。

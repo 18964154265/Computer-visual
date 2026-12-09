@@ -1,0 +1,57 @@
+{
+  "validation_id": "VERCEL-LIVE-20261209-01",
+  "checked_at": "2026-12-09T19:51:47.391563+08:00",
+  "url": "https://computer-visual.vercel.app",
+  "source_revision": "9d2417a37b444c9679a255c0661ad6d210df9ae0",
+  "passed": 10,
+  "checks": [
+    "anonymous homepage HTTP 200",
+    "public metadata: full 420768 rows, stateless rules mode",
+    "missing date returns structured clarification",
+    "explicit chart date consent executes intended query",
+    "stateless evidence replay matches complete-result digest",
+    "tampered result digest rejected as inconsistent",
+    "CSV export with evidence identity",
+    "raw record pagination includes source line",
+    "full four-year result matches local calculation within 1e-9",
+    "published build identifies source revision and data fingerprint"
+  ],
+  "mode": "规则解析（公开演示）",
+  "dataset_sha256": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
+  "engine_sha256": "2c93ee1c339007d1f28bb03d5ce90238eb2f592e04cda69e67bd729979811a24",
+  "sample_summary": {
+    "total_hours": 744,
+    "valid_hours": 737,
+    "missing_or_invalid_hours": 7,
+    "included_hours": 737,
+    "excluded_valid_hours": 0,
+    "station_days": 31,
+    "dates": 31,
+    "mean": 54.50194289114345,
+    "hourly_weighted_mean": 54.26458616010855
+  },
+  "full_range_summary": {
+    "total_hours": 420768,
+    "valid_hours": 412029,
+    "missing_or_invalid_hours": 8739,
+    "included_hours": 409685,
+    "excluded_valid_hours": 2344,
+    "station_days": 17267,
+    "dates": 1460,
+    "mean": 79.82847660587296,
+    "hourly_weighted_mean": 79.79342813248586
+  },
+  "full_range_request_elapsed_ms": 6525.91,
+  "elapsed_scope": "one HTTP request; not a benchmark",
+  "credentials_used": false,
+  "egolite_browser": {
+    "passed": true,
+    "checks": [
+      "page loads complete data and charts",
+      "missing date offers explicit chart-range confirmation",
+      "confirmed query displays actual rules mode and sample count",
+      "evidence panel reports matching replay"
+    ],
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  }
+}
